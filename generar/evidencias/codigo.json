@@ -1,0 +1,139 @@
+{
+ "fichero": "app/reglas.py",
+ "enumerados": {
+  "Estado": {
+   "0": "CREADO",
+   "1": "PAGADO",
+   "2": "ENVIADO",
+   "3": "CANCELADO",
+   "4": "ENTREGADO",
+   "5": "REEMBOLSADO"
+  }
+ },
+ "constantes": {
+  "CENTIMOS_POR_EURO": {
+   "linea": 29,
+   "valor": 100
+  },
+  "CANAL_PRUEBAS": {
+   "linea": 30,
+   "valor": "qa"
+  },
+  "TIPO_EMPLEADO": {
+   "linea": 31,
+   "valor": "empleado"
+  },
+  "DIAS_REEMBOLSO": {
+   "linea": 32,
+   "valor": 30
+  },
+  "DIAS_CLIENTE_ACTIVO": {
+   "linea": 33,
+   "valor": 90
+  }
+ },
+ "transiciones": {
+  "CREADO": [
+   "PAGADO",
+   "CANCELADO"
+  ],
+  "PAGADO": [
+   "ENVIADO",
+   "CANCELADO"
+  ],
+  "ENVIADO": [
+   "ENTREGADO",
+   "CANCELADO"
+  ],
+  "ENTREGADO": [
+   "REEMBOLSADO"
+  ],
+  "CANCELADO": [],
+  "REEMBOLSADO": []
+ },
+ "consultas": {
+  "SQL_INGRESOS": {
+   "linea": 35,
+   "sql": "SELECT\n  COALESCE((SELECT SUM(p.total)\n            FROM pedidos p\n            WHERE p.deleted_at IS NULL AND p.canal <> 'qa'\n              AND p.estado <> 3\n              AND p.pagado_en IS NOT NULL\n              AND date(p.pagado_en) BETWEEN :desde AND :hasta), 0)\n  -\n  COALESCE((SELECT SUM(r.importe)\n            FROM reembolsos r JOIN pedidos p ON p.id = r.pedido_id\n            WHERE p.deleted_at IS NULL AND p.canal <> 'qa'\n              AND date(r.creado_en) BETWEEN :desde AND :hasta), 0)\n  AS ingresos"
+  },
+  "SQL_CLIENTES_ACTIVOS": {
+   "linea": 51,
+   "sql": "SELECT COUNT(DISTINCT c.id) AS clientes_activos\nFROM clientes c JOIN pedidos p ON p.cliente_id = c.id\nWHERE c.deleted_at IS NULL AND c.tipo <> 'empleado'\n  AND p.deleted_at IS NULL AND p.canal <> 'qa'\n  AND p.estado <> 3\n  AND p.pagado_en IS NOT NULL\n  AND date(p.pagado_en) BETWEEN date(:fecha, '-90 days') AND :fecha"
+  }
+ },
+ "funciones": [
+  {
+   "funcion": "ingresos",
+   "linea": 71,
+   "descripcion": "Ingresos en céntimos entre dos fechas AAAA-MM-DD, ambas incluidas.",
+   "parametros": [
+    "desde",
+    "hasta"
+   ],
+   "rechaza_si": [],
+   "escribe": []
+  },
+  {
+   "funcion": "clientes_activos",
+   "linea": 76,
+   "descripcion": "Número de clientes activos en la fecha AAAA-MM-DD.",
+   "parametros": [
+    "fecha"
+   ],
+   "rechaza_si": [],
+   "escribe": []
+  },
+  {
+   "funcion": "reembolsar",
+   "linea": 92,
+   "descripcion": null,
+   "parametros": [
+    "pedido_id",
+    "motivo",
+    "hoy"
+   ],
+   "rechaza_si": [
+    {
+     "linea": 96,
+     "regla": "RN-06",
+     "mensaje": "Solo se reembolsa un pedido ENTREGADO; este está %s"
+    },
+    {
+     "linea": 102,
+     "regla": "RN-06",
+     "mensaje": "Han pasado %d días desde la entrega; el plazo es de %d"
+    }
+   ],
+   "escribe": [
+    "INSERT INTO reembolsos (pedido_id, importe, motivo, creado_en) VALUES (?, ?, ?, ?)",
+    "UPDATE pedidos SET estado = ? WHERE id = ?"
+   ]
+  },
+  {
+   "funcion": "cancelar",
+   "linea": 118,
+   "descripcion": null,
+   "parametros": [
+    "pedido_id"
+   ],
+   "rechaza_si": [
+    {
+     "linea": 121,
+     "regla": "RN-07",
+     "mensaje": "Un pedido %s no se puede cancelar"
+    }
+   ],
+   "escribe": [
+    "UPDATE pedidos SET estado = ? WHERE id = ?"
+   ]
+  },
+  {
+   "funcion": "integridad",
+   "linea": 131,
+   "descripcion": "Busca datos que ninguna pantalla de la tienda podría haber creado.",
+   "parametros": [],
+   "rechaza_si": [],
+   "escribe": []
+  }
+ ]
+}

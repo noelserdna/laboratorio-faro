@@ -1,0 +1,13 @@
+{
+ "comentario": "Preguntas reales con las que la persona experta pone a prueba el borrador. Cada una compara la ontología con lo que hace hoy el backend.",
+ "terminos": [
+  {"termino": "ingresos", "parametros": {"desde": "2026-07-01", "hasta": "2026-09-30"}, "backend": "ingresos", "argumentos": ["2026-07-01", "2026-09-30"]},
+  {"termino": "ingresos", "parametros": {"desde": "2026-10-01", "hasta": "2026-12-31"}, "backend": "ingresos", "argumentos": ["2026-10-01", "2026-12-31"]},
+  {"termino": "cliente_activo", "parametros": {"fecha": "2026-11-30"}, "backend": "clientes_activos", "argumentos": ["2026-11-30"]},
+  {"termino": "cliente_activo", "parametros": {"fecha": "2026-09-30"}, "backend": "clientes_activos", "argumentos": ["2026-09-30"]}
+ ],
+ "acciones": [
+  {"accion": "reembolsar_pedido", "backend": "reembolsar"},
+  {"accion": "cancelar_pedido", "backend": "cancelar"}
+ ]
+}

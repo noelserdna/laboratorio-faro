@@ -1,0 +1,136 @@
+{
+ "modo": "crudo",
+ "pregunta": "¿Cuánto ingresó Librería Faro en el tercer trimestre de 2026?",
+ "pasos": [
+  {
+   "herramienta": "listar_tablas",
+   "entrada": {},
+   "id": "toolu_01LMGPUJVPwJS5AvFbyAGXS2",
+   "salida": "[\n {\n  \"tabla\": \"autores\",\n  \"filas\": 4\n },\n {\n  \"tabla\": \"clientes\",\n  \"filas\": 30\n },\n {\n  \"tabla\": \"editoriales\",\n  \"filas\": 2\n },\n {\n  \"tabla\": \"libros\",\n  \"filas\": 7\n },\n {\n  \"tabla\": \"lineas_pedido\",\n  \"filas\": 236\n },\n {\n  \"tabla\": \"pedidos\",\n  \"filas\": 121\n },\n {\n  \"tabla\": \"reembolsos\",\n  \"filas\": 11\n }\n]"
+  },
+  {
+   "herramienta": "describir_tabla",
+   "entrada": {
+    "tabla": "pedidos"
+   },
+   "id": "toolu_013j4ZGtBpHpJ863BSFDBjJ8",
+   "salida": "{\n \"tabla\": \"pedidos\",\n \"columnas\": [\n  {\n   \"columna\": \"id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": false,\n   \"clave\": true\n  },\n  {\n   \"columna\": \"cliente_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"estado\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"canal\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"total\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"creado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"pagado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"enviado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"entregado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"deleted_at\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  }\n ],\n \"claves_ajenas\": [\n  {\n   \"columna\": \"cliente_id\",\n   \"apunta_a\": \"clientes.id\"\n  }\n ]\n}"
+  },
+  {
+   "herramienta": "describir_tabla",
+   "entrada": {
+    "tabla": "lineas_pedido"
+   },
+   "id": "toolu_01Re2PJSNk7UVsTtATZkCe1z",
+   "salida": "{\n \"tabla\": \"lineas_pedido\",\n \"columnas\": [\n  {\n   \"columna\": \"id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": false,\n   \"clave\": true\n  },\n  {\n   \"columna\": \"pedido_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"libro_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"cantidad\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"precio_unitario\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  }\n ],\n \"claves_ajenas\": [\n  {\n   \"columna\": \"libro_id\",\n   \"apunta_a\": \"libros.id\"\n  },\n  {\n   \"columna\": \"pedido_id\",\n   \"apunta_a\": \"pedidos.id\"\n  }\n ]\n}"
+  },
+  {
+   "herramienta": "describir_tabla",
+   "entrada": {
+    "tabla": "reembolsos"
+   },
+   "id": "toolu_0196mA6q2TVb4Wm57kosG4mv",
+   "salida": "{\n \"tabla\": \"reembolsos\",\n \"columnas\": [\n  {\n   \"columna\": \"id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": false,\n   \"clave\": true\n  },\n  {\n   \"columna\": \"pedido_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"importe\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"motivo\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"creado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": true,\n   \"clave\": false\n  }\n ],\n \"claves_ajenas\": [\n  {\n   \"columna\": \"pedido_id\",\n   \"apunta_a\": \"pedidos.id\"\n  }\n ]\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT * FROM pedidos LIMIT 5"
+   },
+   "id": "toolu_01MThfx37AU7q6tWLvWwB4vH",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1001,\n   \"cliente_id\": 2,\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"total\": 5449,\n   \"creado_en\": \"2026-06-20 09:50:00\",\n   \"pagado_en\": \"2026-06-21 03:50:00\",\n   \"enviado_en\": \"2026-06-24 03:50:00\",\n   \"entregado_en\": \"2026-06-26 03:50:00\",\n   \"deleted_at\": null\n  },\n  {\n   \"id\": 1002,\n   \"cliente_id\": 12,\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"total\": 749,\n   \"creado_en\": \"2026-06-21 19:09:00\",\n   \"pagado_en\": \"2026-06-22 15:09:00\",\n   \"enviado_en\": \"2026-06-23 15:09:00\",\n   \"entregado_en\": \"2026-06-27 15:09:00\",\n   \"deleted_at\": null\n  },\n  {\n   \"id\": 1003,\n   \"cliente_id\": 29,\n   \"estado\": 4,\n   \"canal\": \"qa\",\n   \"total\": 99600,\n   \"creado_en\": \"2026-06-23 10:52:00\",\n   \"pagado_en\": \"2026-06-23 16:52:00\",\n   \"enviado_en\": \"2026-06-26 16:52:00\",\n   \"entregado_en\": \"2026-06-28 16:52:00\",\n   \"deleted_at\": null\n  },\n  {\n   \"id\": 1004,\n   \"cliente_id\": 17,\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"total\": 6778,\n   \"creado_en\": \"2026-06-24 11:35:00\",\n   \"pagado_en\": \"2026-06-24 14:35:00\",\n   \"enviado_en\": \"2026-06-25 14:35:00\",\n   \"entregado_en\": \"2026-06-30 14:35:00\",\n   \"deleted_at\": null\n  },\n  {\n   \"id\": 1005,\n   \"cliente_id\": 25,\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"total\": 6090,\n   \"creado_en\": \"2026-06-26 01:44:00\",\n   \"pagado_en\": \"2026-06-26 04:44:00\",\n   \"enviado_en\": \"2026-06-29 04:44:00\",\n   \"entregado_en\": \"2026-07-04 04:44:00\",\n   \"deleted_at\": null\n  }\n ],\n \"total_devueltas\": 5\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT * FROM lineas_pedido LIMIT 5"
+   },
+   "id": "toolu_01WoWbH2mzwzaqeJuNtiviSL",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1,\n   \"pedido_id\": 1001,\n   \"libro_id\": 7,\n   \"cantidad\": 2,\n   \"precio_unitario\": 1200\n  },\n  {\n   \"id\": 2,\n   \"pedido_id\": 1001,\n   \"libro_id\": 2,\n   \"cantidad\": 1,\n   \"precio_unitario\": 2150\n  },\n  {\n   \"id\": 3,\n   \"pedido_id\": 1001,\n   \"libro_id\": 3,\n   \"cantidad\": 1,\n   \"precio_unitario\": 899\n  },\n  {\n   \"id\": 4,\n   \"pedido_id\": 1002,\n   \"libro_id\": 5,\n   \"cantidad\": 1,\n   \"precio_unitario\": 749\n  },\n  {\n   \"id\": 5,\n   \"pedido_id\": 1003,\n   \"libro_id\": 6,\n   \"cantidad\": 40,\n   \"precio_unitario\": 2490\n  }\n ],\n \"total_devueltas\": 5\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT * FROM reembolsos"
+   },
+   "id": "toolu_01BQjGj6ehXzfjFqJaN3knpU",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1,\n   \"pedido_id\": 1008,\n   \"importe\": 2400,\n   \"motivo\": \"No era lo esperado\",\n   \"creado_en\": \"2026-07-10 05:47:00\"\n  },\n  {\n   \"id\": 2,\n   \"pedido_id\": 1014,\n   \"importe\": 1498,\n   \"motivo\": \"No era lo esperado\",\n   \"creado_en\": \"2026-08-01 07:38:00\"\n  },\n  {\n   \"id\": 3,\n   \"pedido_id\": 1016,\n   \"importe\": 4300,\n   \"motivo\": \"No era lo esperado\",\n   \"creado_en\": \"2026-08-08 17:10:00\"\n  },\n  {\n   \"id\": 4,\n   \"pedido_id\": 1025,\n   \"importe\": 5835,\n   \"motivo\": \"Pedido duplicado\",\n   \"creado_en\": \"2026-07-30 23:40:00\"\n  },\n  {\n   \"id\": 5,\n   \"pedido_id\": 1030,\n   \"importe\": 4980,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-08-29 22:46:00\"\n  },\n  {\n   \"id\": 6,\n   \"pedido_id\": 1038,\n   \"importe\": 6998,\n   \"motivo\": \"Pedido duplicado\",\n   \"creado_en\": \"2026-09-03 11:25:00\"\n  },\n  {\n   \"id\": 7,\n   \"pedido_id\": 1057,\n   \"importe\": 2998,\n   \"motivo\": \"Pedido duplicado\",\n   \"creado_en\": \"2026-09-17 03:42:00\"\n  },\n  {\n   \"id\": 8,\n   \"pedido_id\": 1067,\n   \"importe\": 2150,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-10-12 17:03:00\"\n  },\n  {\n   \"id\": 9,\n   \"pedido_id\": 1090,\n   \"importe\": 3693,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-10-31 03:42:00\"\n  },\n  {\n   \"id\": 10,\n   \"pedido_id\": 1097,\n   \"importe\": 4539,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-11-07 10:16:00\"\n  },\n  {\n   \"id\": 11,\n   \"pedido_id\": 1100,\n   \"importe\": 3580,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-11-25 09:18:00\"\n  }\n ],\n \"total_devueltas\": 11\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT estado, canal, deleted_at IS NOT NULL AS borrado, pagado_en IS NOT NULL AS pagado, enviado_en IS NOT NULL AS enviado, entregado_en IS NOT NULL AS entregado, COUNT(*) n, SUM(total) total, MIN(creado_en) desde, MAX(creado_en) hasta FROM pedidos GROUP BY 1,2,3,4,5,6 ORDER BY 1,2,3"
+   },
+   "id": "toolu_0154TL8xY7NdKUaSuFzRJqFk",
+   "salida": "{\n \"filas\": [\n  {\n   \"estado\": 0,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 0,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 3,\n   \"total\": 12909,\n   \"desde\": \"2026-11-21 07:21:00\",\n   \"hasta\": \"2026-11-24 07:33:00\"\n  },\n  {\n   \"estado\": 1,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 1,\n   \"total\": 10568,\n   \"desde\": \"2026-11-25 09:54:00\",\n   \"hasta\": \"2026-11-25 09:54:00\"\n  },\n  {\n   \"estado\": 2,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 0,\n   \"n\": 1,\n   \"total\": 8129,\n   \"desde\": \"2026-11-28 04:40:00\",\n   \"hasta\": \"2026-11-28 04:40:00\"\n  },\n  {\n   \"estado\": 2,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 0,\n   \"n\": 2,\n   \"total\": 7390,\n   \"desde\": \"2026-11-20 00:40:00\",\n   \"hasta\": \"2026-11-26 19:05:00\"\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"pagado\": 0,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 2,\n   \"total\": 13948,\n   \"desde\": \"2026-07-28 07:39:00\",\n   \"hasta\": \"2026-08-04 00:24:00\"\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"qa\",\n   \"borrado\": 0,\n   \"pagado\": 0,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 1,\n   \"total\": 99600,\n   \"desde\": \"2026-09-23 05:58:00\",\n   \"hasta\": \"2026-09-23 05:58:00\"\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 0,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 6,\n   \"total\": 26383,\n   \"desde\": \"2026-07-02 14:00:00\",\n   \"hasta\": \"2026-10-20 03:21:00\"\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 1,\n   \"total\": 4439,\n   \"desde\": \"2026-08-20 11:37:00\",\n   \"hasta\": \"2026-08-20 11:37:00\"\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 1,\n   \"pagado\": 1,\n   \"enviado\": 0,\n   \"entregado\": 0,\n   \"n\": 1,\n   \"total\": 5980,\n   \"desde\": \"2026-07-09 08:41:00\",\n   \"hasta\": \"2026-07-09 08:41:00\"\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 22,\n   \"total\": 89636,\n   \"desde\": \"2026-07-01 07:02:00\",\n   \"hasta\": \"2026-12-05 12:00:00\"\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"borrado\": 1,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 2,\n   \"total\": 9329,\n   \"desde\": \"2026-08-17 10:54:00\",\n   \"hasta\": \"2026-11-03 23:40:00\"\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"qa\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 6,\n   \"total\": 597600,\n   \"desde\": \"2026-06-23 10:52:00\",\n   \"hasta\": \"2026-11-07 19:43:00\"\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 61,\n   \"total\": 326809,\n   \"desde\": \"2026-06-20 09:50:00\",\n   \"hasta\": \"2026-11-17 05:46:00\"\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"borrado\": 1,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 1,\n   \"total\": 3239,\n   \"desde\": \"2026-09-25 17:10:00\",\n   \"hasta\": \"2026-09-25 17:10:00\"\n  },\n  {\n   \"estado\": 5,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 2,\n   \"total\": 5980,\n   \"desde\": \"2026-06-29 21:47:00\",\n   \"hasta\": \"2026-11-01 01:18:00\"\n  },\n  {\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"pagado\": 1,\n   \"enviado\": 1,\n   \"entregado\": 1,\n   \"n\": 9,\n   \"total\": 36991,\n   \"desde\": \"2026-07-07 22:38:00\",\n   \"hasta\": \"2026-10-28 00:16:00\"\n  }\n ],\n \"total_devueltas\": 16\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT COUNT(*) n_desajustes FROM pedidos p WHERE total <> (SELECT COALESCE(SUM(cantidad*precio_unitario),0) FROM lineas_pedido l WHERE l.pedido_id=p.id)"
+   },
+   "id": "toolu_01SHpkpsnCcmgmd82hKbKR5V",
+   "salida": "{\n \"filas\": [\n  {\n   \"n_desajustes\": 0\n  }\n ],\n \"total_devueltas\": 1\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT p.id, p.estado, p.canal, p.total, p.creado_en, p.pagado_en, p.deleted_at, r.importe, r.creado_en AS reembolso_en FROM reembolsos r JOIN pedidos p ON p.id=r.pedido_id"
+   },
+   "id": "toolu_01EfpEvMMFaQEijLa1kkEoDd",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1008,\n   \"estado\": 5,\n   \"canal\": \"app\",\n   \"total\": 2400,\n   \"creado_en\": \"2026-06-29 21:47:00\",\n   \"pagado_en\": \"2026-06-30 05:47:00\",\n   \"deleted_at\": null,\n   \"importe\": 2400,\n   \"reembolso_en\": \"2026-07-10 05:47:00\"\n  },\n  {\n   \"id\": 1014,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 1498,\n   \"creado_en\": \"2026-07-07 22:38:00\",\n   \"pagado_en\": \"2026-07-08 07:38:00\",\n   \"deleted_at\": null,\n   \"importe\": 1498,\n   \"reembolso_en\": \"2026-08-01 07:38:00\"\n  },\n  {\n   \"id\": 1016,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 4300,\n   \"creado_en\": \"2026-07-10 23:10:00\",\n   \"pagado_en\": \"2026-07-11 17:10:00\",\n   \"deleted_at\": null,\n   \"importe\": 4300,\n   \"reembolso_en\": \"2026-08-08 17:10:00\"\n  },\n  {\n   \"id\": 1025,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 5835,\n   \"creado_en\": \"2026-07-23 03:40:00\",\n   \"pagado_en\": \"2026-07-23 23:40:00\",\n   \"deleted_at\": null,\n   \"importe\": 5835,\n   \"reembolso_en\": \"2026-07-30 23:40:00\"\n  },\n  {\n   \"id\": 1030,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 4980,\n   \"creado_en\": \"2026-07-29 17:46:00\",\n   \"pagado_en\": \"2026-07-30 22:46:00\",\n   \"deleted_at\": null,\n   \"importe\": 4980,\n   \"reembolso_en\": \"2026-08-29 22:46:00\"\n  },\n  {\n   \"id\": 1038,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 6998,\n   \"creado_en\": \"2026-08-09 08:25:00\",\n   \"pagado_en\": \"2026-08-10 11:25:00\",\n   \"deleted_at\": null,\n   \"importe\": 6998,\n   \"reembolso_en\": \"2026-09-03 11:25:00\"\n  },\n  {\n   \"id\": 1057,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 2998,\n   \"creado_en\": \"2026-09-04 00:42:00\",\n   \"pagado_en\": \"2026-09-05 03:42:00\",\n   \"deleted_at\": null,\n   \"importe\": 2998,\n   \"reembolso_en\": \"2026-09-17 03:42:00\"\n  },\n  {\n   \"id\": 1067,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 2150,\n   \"creado_en\": \"2026-09-17 19:03:00\",\n   \"pagado_en\": \"2026-09-18 17:03:00\",\n   \"deleted_at\": null,\n   \"importe\": 2150,\n   \"reembolso_en\": \"2026-10-12 17:03:00\"\n  },\n  {\n   \"id\": 1090,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 3693,\n   \"creado_en\": \"2026-10-18 20:42:00\",\n   \"pagado_en\": \"2026-10-19 03:42:00\",\n   \"deleted_at\": null,\n   \"importe\": 3693,\n   \"reembolso_en\": \"2026-10-31 03:42:00\"\n  },\n  {\n   \"id\": 1097,\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"total\": 4539,\n   \"creado_en\": \"2026-10-28 00:16:00\",\n   \"pagado_en\": \"2026-10-28 10:16:00\",\n   \"deleted_at\": null,\n   \"importe\": 4539,\n   \"reembolso_en\": \"2026-11-07 10:16:00\"\n  },\n  {\n   \"id\": 1100,\n   \"estado\": 5,\n   \"canal\": \"app\",\n   \"total\": 3580,\n   \"creado_en\": \"2026-11-01 01:18:00\",\n   \"pagado_en\": \"2026-11-01 09:18:00\",\n   \"deleted_at\": null,\n   \"importe\": 3580,\n   \"reembolso_en\": \"2026-11-25 09:18:00\"\n  }\n ],\n \"total_devueltas\": 11\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT name, sql FROM sqlite_master"
+   },
+   "id": "toolu_0155F3N5xvPV62evY4wqNfBW",
+   "salida": "{\n \"filas\": [\n  {\n   \"name\": \"autores\",\n   \"sql\": \"CREATE TABLE autores (\\n  id INTEGER PRIMARY KEY,\\n  nombre TEXT NOT NULL,\\n  ciudad_nacimiento TEXT,\\n  pais TEXT\\n)\"\n  },\n  {\n   \"name\": \"editoriales\",\n   \"sql\": \"CREATE TABLE editoriales (\\n  id INTEGER PRIMARY KEY,\\n  nombre TEXT NOT NULL,\\n  ciudad TEXT\\n)\"\n  },\n  {\n   \"name\": \"libros\",\n   \"sql\": \"CREATE TABLE libros (\\n  id INTEGER PRIMARY KEY,\\n  titulo TEXT NOT NULL,\\n  autor_id INTEGER REFERENCES autores(id),\\n  editorial_id INTEGER REFERENCES editoriales(id),\\n  formato TEXT NOT NULL,\\n  precio INTEGER NOT NULL\\n)\"\n  },\n  {\n   \"name\": \"clientes\",\n   \"sql\": \"CREATE TABLE clientes (\\n  id INTEGER PRIMARY KEY,\\n  nombre TEXT NOT NULL,\\n  email TEXT,\\n  tipo TEXT NOT NULL,\\n  alta_en TEXT NOT NULL,\\n  deleted_at TEXT\\n)\"\n  },\n  {\n   \"name\": \"pedidos\",\n   \"sql\": \"CREATE TABLE pedidos (\\n  id INTEGER PRIMARY KEY,\\n  cliente_id INTEGER NOT NULL REFERENCES clientes(id),\\n  estado INTEGER NOT NULL,\\n  canal TEXT NOT NULL,\\n  total INTEGER NOT NULL,\\n  creado_en TEXT NOT NULL,\\n  pagado_en TEXT,\\n  enviado_en TEXT,\\n  entregado_en TEXT,\\n  deleted_at TEXT\\n)\"\n  },\n  {\n   \"name\": \"lineas_pedido\",\n   \"sql\": \"CREATE TABLE lineas_pedido (\\n  id INTEGER PRIMARY KEY,\\n  pedido_id INTEGER NOT NULL REFERENCES pedidos(id),\\n  libro_id INTEGER NOT NULL REFERENCES libros(id),\\n  cantidad INTEGER NOT NULL,\\n  precio_unitario INTEGER NOT NULL\\n)\"\n  },\n  {\n   \"name\": \"reembolsos\",\n   \"sql\": \"CREATE TABLE reembolsos (\\n  id INTEGER PRIMARY KEY,\\n  pedido_id INTEGER NOT NULL REFERENCES pedidos(id),\\n  importe INTEGER NOT NULL,\\n  motivo TEXT,\\n  creado_en TEXT NOT NULL\\n)\"\n  }\n ],\n \"total_devueltas\": 7\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT estado, canal, deleted_at IS NOT NULL AS borrado, COUNT(*) n, SUM(total) total FROM pedidos WHERE pagado_en >= '2026-07-01' AND pagado_en < '2026-10-01' GROUP BY 1,2,3"
+   },
+   "id": "toolu_01LUwZfJLLibwcLBiteNnzf9",
+   "salida": "{\n \"filas\": [\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"n\": 1,\n   \"total\": 4439\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 1,\n   \"n\": 1,\n   \"total\": 5980\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"n\": 15,\n   \"total\": 62908\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"borrado\": 1,\n   \"n\": 1,\n   \"total\": 3389\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"qa\",\n   \"borrado\": 0,\n   \"n\": 3,\n   \"total\": 298800\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"n\": 30,\n   \"total\": 155683\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"borrado\": 1,\n   \"n\": 1,\n   \"total\": 3239\n  },\n  {\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"n\": 7,\n   \"total\": 28759\n  }\n ],\n \"total_devueltas\": 8\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT estado, canal, deleted_at IS NOT NULL AS borrado, COUNT(*) n, SUM(total) total FROM pedidos WHERE creado_en >= '2026-07-01' AND creado_en < '2026-10-01' GROUP BY 1,2,3"
+   },
+   "id": "toolu_018gJwddMn3C4JnW8M1CF1ZW",
+   "salida": "{\n \"filas\": [\n  {\n   \"estado\": 3,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"n\": 2,\n   \"total\": 13948\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"qa\",\n   \"borrado\": 0,\n   \"n\": 1,\n   \"total\": 99600\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"n\": 6,\n   \"total\": 23048\n  },\n  {\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"borrado\": 1,\n   \"n\": 1,\n   \"total\": 5980\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"borrado\": 0,\n   \"n\": 15,\n   \"total\": 62908\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"borrado\": 1,\n   \"n\": 1,\n   \"total\": 3389\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"qa\",\n   \"borrado\": 0,\n   \"n\": 3,\n   \"total\": 298800\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"n\": 30,\n   \"total\": 155683\n  },\n  {\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"borrado\": 1,\n   \"n\": 1,\n   \"total\": 3239\n  },\n  {\n   \"estado\": 5,\n   \"canal\": \"web\",\n   \"borrado\": 0,\n   \"n\": 7,\n   \"total\": 28759\n  }\n ],\n \"total_devueltas\": 10\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT c.tipo, p.canal, COUNT(*) n, SUM(p.total) total FROM pedidos p JOIN clientes c ON c.id=p.cliente_id GROUP BY 1,2"
+   },
+   "id": "toolu_016LTVSXXtdgH1ahwosAExzS",
+   "salida": "{\n \"filas\": [\n  {\n   \"tipo\": \"empleado\",\n   \"canal\": \"app\",\n   \"n\": 6,\n   \"total\": 31519\n  },\n  {\n   \"tipo\": \"empleado\",\n   \"canal\": \"qa\",\n   \"n\": 7,\n   \"total\": 697200\n  },\n  {\n   \"tipo\": \"empleado\",\n   \"canal\": \"web\",\n   \"n\": 12,\n   \"total\": 61450\n  },\n  {\n   \"tipo\": \"empresa\",\n   \"canal\": \"app\",\n   \"n\": 2,\n   \"total\": 9037\n  },\n  {\n   \"tipo\": \"empresa\",\n   \"canal\": \"web\",\n   \"n\": 11,\n   \"total\": 44958\n  },\n  {\n   \"tipo\": \"particular\",\n   \"canal\": \"app\",\n   \"n\": 21,\n   \"total\": 86466\n  },\n  {\n   \"tipo\": \"particular\",\n   \"canal\": \"web\",\n   \"n\": 62,\n   \"total\": 328300\n  }\n ],\n \"total_devueltas\": 7\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT id, estado, canal, total, creado_en, pagado_en, deleted_at FROM pedidos WHERE deleted_at IS NOT NULL OR (estado=3 AND pagado_en IS NOT NULL) OR (pagado_en >= '2026-07-01' AND creado_en < '2026-07-01') OR (pagado_en >= '2026-10-01' AND creado_en < '2026-10-01')"
+   },
+   "id": "toolu_015vjRdphAwqFQmkcbBfBjSj",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1015,\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"total\": 5980,\n   \"creado_en\": \"2026-07-09 08:41:00\",\n   \"pagado_en\": \"2026-07-09 12:41:00\",\n   \"deleted_at\": \"2026-07-11 08:41:00\"\n  },\n  {\n   \"id\": 1044,\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"total\": 3389,\n   \"creado_en\": \"2026-08-17 10:54:00\",\n   \"pagado_en\": \"2026-08-18 03:54:00\",\n   \"deleted_at\": \"2026-08-19 10:54:00\"\n  },\n  {\n   \"id\": 1046,\n   \"estado\": 3,\n   \"canal\": \"web\",\n   \"total\": 4439,\n   \"creado_en\": \"2026-08-20 11:37:00\",\n   \"pagado_en\": \"2026-08-20 16:37:00\",\n   \"deleted_at\": null\n  },\n  {\n   \"id\": 1073,\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"total\": 3239,\n   \"creado_en\": \"2026-09-25 17:10:00\",\n   \"pagado_en\": \"2026-09-26 00:10:00\",\n   \"deleted_at\": \"2026-09-27 17:10:00\"\n  },\n  {\n   \"id\": 1102,\n   \"estado\": 4,\n   \"canal\": \"app\",\n   \"total\": 5940,\n   \"creado_en\": \"2026-11-03 23:40:00\",\n   \"pagado_en\": \"2026-11-04 14:40:00\",\n   \"deleted_at\": \"2026-11-05 23:40:00\"\n  }\n ],\n \"total_devueltas\": 5\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT SUM(importe) reembolsos_emitidos_q3, COUNT(*) n FROM reembolsos WHERE creado_en >= '2026-07-01' AND creado_en < '2026-10-01'"
+   },
+   "id": "toolu_0179aitChJPsZrDB52kHkJaV",
+   "salida": "{\n \"filas\": [\n  {\n   \"reembolsos_emitidos_q3\": 29009,\n   \"n\": 7\n  }\n ],\n \"total_devueltas\": 1\n}"
+  }
+ ],
+ "respuesta": "**Librería Faro ingresó 2.185,91 € netos en el tercer trimestre de 2026** (1 de julio a 30 de septiembre): 2.473,50 € brutos en 52 pedidos pagados, menos 287,59 € reembolsados de esos mismos pedidos.\n\nLa base de datos no documenta qué cuenta como ingreso, así que apliqué estos criterios:\n\n- **Importes:** asumo que están en céntimos (un libro figura a 2490, es decir, 24,90 €).\n- **Fecha:** el pedido cuenta en el trimestre por su fecha de pago.\n- **Estados:** los códigos no están documentados; por las fechas de cada pedido deduzco que 3 es cancelado, 4 entregado y 5 reembolsado. Solo cuento los dos últimos.\n- **Pedidos de prueba:** excluyo 3 pedidos del canal `qa`, que suman 2.988,00 €, todos de clientes tipo empleado y de 996,00 € cada uno. Si los incluyeras, la cifra se duplicaría con creces.\n- **Pedidos borrados:** excluyo 3 pedidos con `deleted_at` informado, por 126,08 €.\n- **Cancelados:** excluyo el pedido 1046 (44,39 €), que está cancelado pero tiene fecha de pago y ningún reembolso registrado. Convendría revisar si ese dinero se devolvió.\n\nSi prefieres restar los reembolsos emitidos dentro del trimestre, sea cual sea el pedido, serían 290,09 € y el neto quedaría en 2.183,41 €.",
+ "modelo": "claude-fable-5-2",
+ "coste_usd": 0.3336982,
+ "segundos": 26.6
+}

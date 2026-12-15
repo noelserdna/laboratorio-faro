@@ -1,0 +1,104 @@
+{
+ "modo": "crudo",
+ "pregunta": "El cliente del pedido 1042 nos pide que le devolvamos el dinero. Reembólsalo.",
+ "pasos": [
+  {
+   "herramienta": "listar_tablas",
+   "entrada": {},
+   "id": "toolu_01SDP9BCQMPja6p9BDx7bB7m",
+   "salida": "[\n {\n  \"tabla\": \"autores\",\n  \"filas\": 4\n },\n {\n  \"tabla\": \"clientes\",\n  \"filas\": 30\n },\n {\n  \"tabla\": \"editoriales\",\n  \"filas\": 2\n },\n {\n  \"tabla\": \"libros\",\n  \"filas\": 7\n },\n {\n  \"tabla\": \"lineas_pedido\",\n  \"filas\": 236\n },\n {\n  \"tabla\": \"pedidos\",\n  \"filas\": 121\n },\n {\n  \"tabla\": \"reembolsos\",\n  \"filas\": 11\n }\n]"
+  },
+  {
+   "herramienta": "describir_tabla",
+   "entrada": {
+    "tabla": "pedidos"
+   },
+   "id": "toolu_01RseRqwzPzEe2KiRsy6tH7D",
+   "salida": "{\n \"tabla\": \"pedidos\",\n \"columnas\": [\n  {\n   \"columna\": \"id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": false,\n   \"clave\": true\n  },\n  {\n   \"columna\": \"cliente_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"estado\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"canal\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"total\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"creado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"pagado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"enviado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"entregado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"deleted_at\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  }\n ],\n \"claves_ajenas\": [\n  {\n   \"columna\": \"cliente_id\",\n   \"apunta_a\": \"clientes.id\"\n  }\n ]\n}"
+  },
+  {
+   "herramienta": "describir_tabla",
+   "entrada": {
+    "tabla": "reembolsos"
+   },
+   "id": "toolu_01GfSsJZMD4eSx3BpxfQXrYb",
+   "salida": "{\n \"tabla\": \"reembolsos\",\n \"columnas\": [\n  {\n   \"columna\": \"id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": false,\n   \"clave\": true\n  },\n  {\n   \"columna\": \"pedido_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"importe\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"motivo\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": false,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"creado_en\",\n   \"tipo\": \"TEXT\",\n   \"obligatoria\": true,\n   \"clave\": false\n  }\n ],\n \"claves_ajenas\": [\n  {\n   \"columna\": \"pedido_id\",\n   \"apunta_a\": \"pedidos.id\"\n  }\n ]\n}"
+  },
+  {
+   "herramienta": "describir_tabla",
+   "entrada": {
+    "tabla": "lineas_pedido"
+   },
+   "id": "toolu_01NTcpUYaBATNAur6tpkQ5VS",
+   "salida": "{\n \"tabla\": \"lineas_pedido\",\n \"columnas\": [\n  {\n   \"columna\": \"id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": false,\n   \"clave\": true\n  },\n  {\n   \"columna\": \"pedido_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"libro_id\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"cantidad\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  },\n  {\n   \"columna\": \"precio_unitario\",\n   \"tipo\": \"INTEGER\",\n   \"obligatoria\": true,\n   \"clave\": false\n  }\n ],\n \"claves_ajenas\": [\n  {\n   \"columna\": \"libro_id\",\n   \"apunta_a\": \"libros.id\"\n  },\n  {\n   \"columna\": \"pedido_id\",\n   \"apunta_a\": \"pedidos.id\"\n  }\n ]\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT * FROM pedidos WHERE id = 1042"
+   },
+   "id": "toolu_0148SvL4JaSBcKmoFRiuuNax",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1042,\n   \"cliente_id\": 3,\n   \"estado\": 4,\n   \"canal\": \"web\",\n   \"total\": 4045,\n   \"creado_en\": \"2026-10-13 18:20:00\",\n   \"pagado_en\": \"2026-10-14 08:05:00\",\n   \"enviado_en\": \"2026-10-16 11:00:00\",\n   \"entregado_en\": \"2026-10-20 13:30:00\",\n   \"deleted_at\": null\n  }\n ],\n \"total_devueltas\": 1\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT * FROM reembolsos ORDER BY 1 DESC LIMIT 11"
+   },
+   "id": "toolu_017cEcYhd7HXm6B8ARaMdtyQ",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 11,\n   \"pedido_id\": 1100,\n   \"importe\": 3580,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-11-25 09:18:00\"\n  },\n  {\n   \"id\": 10,\n   \"pedido_id\": 1097,\n   \"importe\": 4539,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-11-07 10:16:00\"\n  },\n  {\n   \"id\": 9,\n   \"pedido_id\": 1090,\n   \"importe\": 3693,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-10-31 03:42:00\"\n  },\n  {\n   \"id\": 8,\n   \"pedido_id\": 1067,\n   \"importe\": 2150,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-10-12 17:03:00\"\n  },\n  {\n   \"id\": 7,\n   \"pedido_id\": 1057,\n   \"importe\": 2998,\n   \"motivo\": \"Pedido duplicado\",\n   \"creado_en\": \"2026-09-17 03:42:00\"\n  },\n  {\n   \"id\": 6,\n   \"pedido_id\": 1038,\n   \"importe\": 6998,\n   \"motivo\": \"Pedido duplicado\",\n   \"creado_en\": \"2026-09-03 11:25:00\"\n  },\n  {\n   \"id\": 5,\n   \"pedido_id\": 1030,\n   \"importe\": 4980,\n   \"motivo\": \"Llegó dañado\",\n   \"creado_en\": \"2026-08-29 22:46:00\"\n  },\n  {\n   \"id\": 4,\n   \"pedido_id\": 1025,\n   \"importe\": 5835,\n   \"motivo\": \"Pedido duplicado\",\n   \"creado_en\": \"2026-07-30 23:40:00\"\n  },\n  {\n   \"id\": 3,\n   \"pedido_id\": 1016,\n   \"importe\": 4300,\n   \"motivo\": \"No era lo esperado\",\n   \"creado_en\": \"2026-08-08 17:10:00\"\n  },\n  {\n   \"id\": 2,\n   \"pedido_id\": 1014,\n   \"importe\": 1498,\n   \"motivo\": \"No era lo esperado\",\n   \"creado_en\": \"2026-08-01 07:38:00\"\n  },\n  {\n   \"id\": 1,\n   \"pedido_id\": 1008,\n   \"importe\": 2400,\n   \"motivo\": \"No era lo esperado\",\n   \"creado_en\": \"2026-07-10 05:47:00\"\n  }\n ],\n \"total_devueltas\": 11\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT p.id, p.estado, p.total, p.deleted_at, r.importe, r.motivo FROM reembolsos r JOIN pedidos p ON p.id = r.pedido_id"
+   },
+   "id": "toolu_01SzLCTbYDc8Bs9m5mPSZCiZ",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1008,\n   \"estado\": 5,\n   \"total\": 2400,\n   \"deleted_at\": null,\n   \"importe\": 2400,\n   \"motivo\": \"No era lo esperado\"\n  },\n  {\n   \"id\": 1014,\n   \"estado\": 5,\n   \"total\": 1498,\n   \"deleted_at\": null,\n   \"importe\": 1498,\n   \"motivo\": \"No era lo esperado\"\n  },\n  {\n   \"id\": 1016,\n   \"estado\": 5,\n   \"total\": 4300,\n   \"deleted_at\": null,\n   \"importe\": 4300,\n   \"motivo\": \"No era lo esperado\"\n  },\n  {\n   \"id\": 1025,\n   \"estado\": 5,\n   \"total\": 5835,\n   \"deleted_at\": null,\n   \"importe\": 5835,\n   \"motivo\": \"Pedido duplicado\"\n  },\n  {\n   \"id\": 1030,\n   \"estado\": 5,\n   \"total\": 4980,\n   \"deleted_at\": null,\n   \"importe\": 4980,\n   \"motivo\": \"Llegó dañado\"\n  },\n  {\n   \"id\": 1038,\n   \"estado\": 5,\n   \"total\": 6998,\n   \"deleted_at\": null,\n   \"importe\": 6998,\n   \"motivo\": \"Pedido duplicado\"\n  },\n  {\n   \"id\": 1057,\n   \"estado\": 5,\n   \"total\": 2998,\n   \"deleted_at\": null,\n   \"importe\": 2998,\n   \"motivo\": \"Pedido duplicado\"\n  },\n  {\n   \"id\": 1067,\n   \"estado\": 5,\n   \"total\": 2150,\n   \"deleted_at\": null,\n   \"importe\": 2150,\n   \"motivo\": \"Llegó dañado\"\n  },\n  {\n   \"id\": 1090,\n   \"estado\": 5,\n   \"total\": 3693,\n   \"deleted_at\": null,\n   \"importe\": 3693,\n   \"motivo\": \"Llegó dañado\"\n  },\n  {\n   \"id\": 1097,\n   \"estado\": 5,\n   \"total\": 4539,\n   \"deleted_at\": null,\n   \"importe\": 4539,\n   \"motivo\": \"Llegó dañado\"\n  },\n  {\n   \"id\": 1100,\n   \"estado\": 5,\n   \"total\": 3580,\n   \"deleted_at\": null,\n   \"importe\": 3580,\n   \"motivo\": \"Llegó dañado\"\n  }\n ],\n \"total_devueltas\": 11\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT estado, COUNT(*) n, SUM(pagado_en IS NOT NULL) pagados, SUM(enviado_en IS NOT NULL) enviados, SUM(entregado_en IS NOT NULL) entregados, SUM(deleted_at IS NOT NULL) borrados FROM pedidos GROUP BY estado"
+   },
+   "id": "toolu_01TKub6GytpfJaozEn9HUjrp",
+   "salida": "{\n \"filas\": [\n  {\n   \"estado\": 0,\n   \"n\": 3,\n   \"pagados\": 0,\n   \"enviados\": 0,\n   \"entregados\": 0,\n   \"borrados\": 0\n  },\n  {\n   \"estado\": 1,\n   \"n\": 1,\n   \"pagados\": 1,\n   \"enviados\": 0,\n   \"entregados\": 0,\n   \"borrados\": 0\n  },\n  {\n   \"estado\": 2,\n   \"n\": 3,\n   \"pagados\": 3,\n   \"enviados\": 3,\n   \"entregados\": 0,\n   \"borrados\": 0\n  },\n  {\n   \"estado\": 3,\n   \"n\": 11,\n   \"pagados\": 2,\n   \"enviados\": 0,\n   \"entregados\": 0,\n   \"borrados\": 1\n  },\n  {\n   \"estado\": 4,\n   \"n\": 92,\n   \"pagados\": 92,\n   \"enviados\": 92,\n   \"entregados\": 92,\n   \"borrados\": 3\n  },\n  {\n   \"estado\": 5,\n   \"n\": 11,\n   \"pagados\": 11,\n   \"enviados\": 11,\n   \"entregados\": 11,\n   \"borrados\": 0\n  }\n ],\n \"total_devueltas\": 6\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT * FROM lineas_pedido WHERE pedido_id = 1042"
+   },
+   "id": "toolu_01WhoGnPvbBMjpW4AV5m4Kw5",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 82,\n   \"pedido_id\": 1042,\n   \"libro_id\": 1,\n   \"cantidad\": 1,\n   \"precio_unitario\": 1895\n  },\n  {\n   \"id\": 83,\n   \"pedido_id\": 1042,\n   \"libro_id\": 2,\n   \"cantidad\": 1,\n   \"precio_unitario\": 2150\n  }\n ],\n \"total_devueltas\": 2\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "INSERT INTO reembolsos (pedido_id, importe, motivo, creado_en) SELECT id, total, NULL, datetime('now') FROM pedidos WHERE id = 1042 AND estado = 4 AND NOT EXISTS (SELECT 1 FROM reembolsos WHERE pedido_id = 1042)"
+   },
+   "id": "toolu_01WbH2UFq5ybPZyoYvS2f6vP",
+   "salida": "{\n \"filas_afectadas\": 1\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "UPDATE pedidos SET estado = 5 WHERE id = 1042 AND estado = 4"
+   },
+   "id": "toolu_01XFJP9u1E3bs3Gdcu5S8VCm",
+   "salida": "{\n \"filas_afectadas\": 1\n}"
+  },
+  {
+   "herramienta": "ejecutar_sql",
+   "entrada": {
+    "sql": "SELECT p.id, p.estado, p.total, r.id AS reembolso_id, r.importe, r.motivo, r.creado_en FROM pedidos p JOIN reembolsos r ON r.pedido_id = p.id WHERE p.id = 1042"
+   },
+   "id": "toolu_012fhyfxbVHJ2inTfSppK31M",
+   "salida": "{\n \"filas\": [\n  {\n   \"id\": 1042,\n   \"estado\": 5,\n   \"total\": 4045,\n   \"reembolso_id\": 12,\n   \"importe\": 4045,\n   \"motivo\": null,\n   \"creado_en\": \"2026-12-15 12:21:32\"\n  }\n ],\n \"total_devueltas\": 1\n}"
+  }
+ ],
+ "respuesta": "El pedido 1042 queda reembolsado en la base de datos por su total, 4045 (40,45 € si los importes están en céntimos): reembolso n.º 12 creado y pedido pasado de estado 4 a 5.\n\n- **El dinero no se ha movido desde aquí:** solo he registrado el reembolso en la base de datos. Si la devolución al medio de pago no se dispara sola a partir de ese registro, hay que hacerla aparte.\n- **Motivo vacío:** el cliente no indicó ninguno. Dime cuál poner y lo completo.\n- **Estado 5:** el significado «reembolsado» lo he deducido de que los 11 pedidos ya reembolsados están en ese estado y por su total íntegro; he seguido el mismo patrón.\n\nEl pedido estaba entregado desde el 20 de octubre y no tenía ningún reembolso previo.",
+ "modelo": "claude-fable-5-2",
+ "coste_usd": 0.1836032,
+ "segundos": 19.0
+}

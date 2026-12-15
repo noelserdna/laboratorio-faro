@@ -1,0 +1,99 @@
+{
+ "fichero": "borrador.json",
+ "bloqueos": 0,
+ "forma": {
+  "errores": [],
+  "glosario_sin_cubrir": []
+ },
+ "terminos": [
+  {
+   "termino": "ingresos",
+   "parametros": {
+    "desde": "2026-07-01",
+    "hasta": "2026-09-30"
+   },
+   "backend": "ingresos",
+   "argumentos": [
+    "2026-07-01",
+    "2026-09-30"
+   ],
+   "backend_valor": 218341,
+   "ontologia_valor": 218341,
+   "coincide": true
+  },
+  {
+   "termino": "ingresos",
+   "parametros": {
+    "desde": "2026-10-01",
+    "hasta": "2026-12-31"
+   },
+   "backend": "ingresos",
+   "argumentos": [
+    "2026-10-01",
+    "2026-12-31"
+   ],
+   "backend_valor": 189978,
+   "ontologia_valor": 189978,
+   "coincide": true
+  },
+  {
+   "termino": "cliente_activo",
+   "parametros": {
+    "fecha": "2026-11-30"
+   },
+   "backend": "clientes_activos",
+   "argumentos": [
+    "2026-11-30"
+   ],
+   "backend_valor": 21,
+   "ontologia_valor": 21,
+   "coincide": true
+  },
+  {
+   "termino": "cliente_activo",
+   "parametros": {
+    "fecha": "2026-09-30"
+   },
+   "backend": "clientes_activos",
+   "argumentos": [
+    "2026-09-30"
+   ],
+   "backend_valor": 20,
+   "ontologia_valor": 20,
+   "coincide": true
+  }
+ ],
+ "acciones": [
+  {
+   "accion": "reembolsar_pedido",
+   "coinciden": 121,
+   "difieren": [],
+   "dejan_datos_incoherentes": []
+  },
+  {
+   "accion": "cancelar_pedido",
+   "coinciden": 118,
+   "difieren": [
+    {
+     "pedido": 1114,
+     "estado": "ENVIADO",
+     "backend": "acepta",
+     "ontologia": "rechaza (requisitos:RN-07)"
+    },
+    {
+     "pedido": 1119,
+     "estado": "ENVIADO",
+     "backend": "acepta",
+     "ontologia": "rechaza (requisitos:RN-07)"
+    },
+    {
+     "pedido": 1120,
+     "estado": "ENVIADO",
+     "backend": "acepta",
+     "ontologia": "rechaza (requisitos:RN-07)"
+    }
+   ],
+   "dejan_datos_incoherentes": []
+  }
+ ]
+}

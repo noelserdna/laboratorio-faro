@@ -1,0 +1,836 @@
+{
+ "nombre": "Librería Faro",
+ "clases": [
+  {
+   "id": "Autor",
+   "descripcion": "Persona que firma uno o varios libros del catálogo.",
+   "subclase_de": null,
+   "tabla": "autores",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Identificador del autor.",
+     "fuentes": [
+      "esquema:autores.id"
+     ]
+    },
+    {
+     "id": "nombre",
+     "columna": "nombre",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Nombre completo del autor.",
+     "fuentes": [
+      "esquema:autores.nombre"
+     ]
+    },
+    {
+     "id": "ciudad_nacimiento",
+     "columna": "ciudad_nacimiento",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Ciudad en la que nació el autor.",
+     "fuentes": [
+      "esquema:autores.ciudad_nacimiento"
+     ]
+    },
+    {
+     "id": "pais",
+     "columna": "pais",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "País del autor.",
+     "fuentes": [
+      "esquema:autores.pais"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:autores"
+   ]
+  },
+  {
+   "id": "Editorial",
+   "descripcion": "Sello que publica los libros que vende la tienda.",
+   "subclase_de": null,
+   "tabla": "editoriales",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Identificador de la editorial.",
+     "fuentes": [
+      "esquema:editoriales.id"
+     ]
+    },
+    {
+     "id": "nombre",
+     "columna": "nombre",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Nombre de la editorial.",
+     "fuentes": [
+      "esquema:editoriales.nombre"
+     ]
+    },
+    {
+     "id": "ciudad",
+     "columna": "ciudad",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Ciudad de la editorial.",
+     "fuentes": [
+      "esquema:editoriales.ciudad"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:editoriales"
+   ]
+  },
+  {
+   "id": "Cliente",
+   "descripcion": "Persona u organización con cuenta en la tienda; puede ser particular, empresa o empleado.",
+   "subclase_de": null,
+   "tabla": "clientes",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Identificador del cliente.",
+     "fuentes": [
+      "esquema:clientes.id"
+     ]
+    },
+    {
+     "id": "nombre",
+     "columna": "nombre",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Nombre del cliente.",
+     "fuentes": [
+      "esquema:clientes.nombre"
+     ]
+    },
+    {
+     "id": "email",
+     "columna": "email",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Correo electrónico de la cuenta.",
+     "fuentes": [
+      "esquema:clientes.email"
+     ]
+    },
+    {
+     "id": "tipo",
+     "columna": "tipo",
+     "tipo": "enumerado",
+     "unidad": null,
+     "valores": {
+      "particular": "PARTICULAR",
+      "empresa": "EMPRESA",
+      "empleado": "EMPLEADO"
+     },
+     "descripcion": "Tipo de cliente; los empleados no cuentan como clientes activos.",
+     "fuentes": [
+      "esquema:clientes.tipo",
+      "requisitos:glosario:Cliente",
+      "requisitos:RN-05",
+      "codigo:TIPO_EMPLEADO"
+     ]
+    },
+    {
+     "id": "alta_en",
+     "columna": "alta_en",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora en que se dio de alta la cuenta.",
+     "fuentes": [
+      "esquema:clientes.alta_en"
+     ]
+    },
+    {
+     "id": "deleted_at",
+     "columna": "deleted_at",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora en que se borró la cuenta; vacío si la cuenta sigue viva.",
+     "fuentes": [
+      "esquema:clientes.deleted_at",
+      "requisitos:RN-05",
+      "codigo:SQL_CLIENTES_ACTIVOS"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:clientes",
+    "requisitos:glosario:Cliente"
+   ]
+  },
+  {
+   "id": "ClienteParticular",
+   "descripcion": "Cliente que es una persona particular.",
+   "subclase_de": "Cliente",
+   "tabla": "clientes",
+   "clave": "id",
+   "condicion": "tipo = 'particular'",
+   "propiedades": [],
+   "fuentes": [
+    "esquema:clientes.tipo",
+    "requisitos:glosario:Cliente"
+   ]
+  },
+  {
+   "id": "ClienteEmpresa",
+   "descripcion": "Cliente que es una organización.",
+   "subclase_de": "Cliente",
+   "tabla": "clientes",
+   "clave": "id",
+   "condicion": "tipo = 'empresa'",
+   "propiedades": [],
+   "fuentes": [
+    "esquema:clientes.tipo",
+    "requisitos:glosario:Cliente"
+   ]
+  },
+  {
+   "id": "ClienteEmpleado",
+   "descripcion": "Cliente que es empleado de la librería y que nunca cuenta como cliente activo.",
+   "subclase_de": "Cliente",
+   "tabla": "clientes",
+   "clave": "id",
+   "condicion": "tipo = 'empleado'",
+   "propiedades": [],
+   "fuentes": [
+    "esquema:clientes.tipo",
+    "requisitos:glosario:Cliente",
+    "requisitos:RN-05",
+    "codigo:TIPO_EMPLEADO"
+   ]
+  },
+  {
+   "id": "Libro",
+   "descripcion": "Obra que se vende en la tienda, en papel o como ebook.",
+   "subclase_de": null,
+   "tabla": "libros",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Identificador del libro.",
+     "fuentes": [
+      "esquema:libros.id"
+     ]
+    },
+    {
+     "id": "titulo",
+     "columna": "titulo",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Título del libro.",
+     "fuentes": [
+      "esquema:libros.titulo"
+     ]
+    },
+    {
+     "id": "formato",
+     "columna": "formato",
+     "tipo": "enumerado",
+     "unidad": null,
+     "valores": {
+      "papel": "PAPEL",
+      "ebook": "EBOOK"
+     },
+     "descripcion": "Formato en que se vende el libro.",
+     "fuentes": [
+      "esquema:libros.formato",
+      "requisitos:glosario:Libro"
+     ]
+    },
+    {
+     "id": "precio",
+     "columna": "precio",
+     "tipo": "dinero",
+     "unidad": "céntimos de euro",
+     "valores": null,
+     "descripcion": "Precio de catálogo del libro.",
+     "fuentes": [
+      "esquema:libros.precio",
+      "requisitos:RN-01",
+      "codigo:CENTIMOS_POR_EURO"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:libros",
+    "requisitos:glosario:Libro"
+   ]
+  },
+  {
+   "id": "Ebook",
+   "descripcion": "Libro que se vende en formato electrónico.",
+   "subclase_de": "Libro",
+   "tabla": "libros",
+   "clave": "id",
+   "condicion": "formato = 'ebook'",
+   "propiedades": [],
+   "fuentes": [
+    "esquema:libros.formato",
+    "requisitos:glosario:Libro"
+   ]
+  },
+  {
+   "id": "LibroEnPapel",
+   "descripcion": "Libro que se vende en formato de papel.",
+   "subclase_de": "Libro",
+   "tabla": "libros",
+   "clave": "id",
+   "condicion": "formato = 'papel'",
+   "propiedades": [],
+   "fuentes": [
+    "esquema:libros.formato",
+    "requisitos:glosario:Libro"
+   ]
+  },
+  {
+   "id": "Pedido",
+   "descripcion": "Encargo de uno o varios libros hecho por un cliente.",
+   "subclase_de": null,
+   "tabla": "pedidos",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Número del pedido.",
+     "fuentes": [
+      "esquema:pedidos.id"
+     ]
+    },
+    {
+     "id": "estado",
+     "columna": "estado",
+     "tipo": "enumerado",
+     "unidad": null,
+     "valores": {
+      "0": "CREADO",
+      "1": "PAGADO",
+      "2": "ENVIADO",
+      "3": "CANCELADO",
+      "4": "ENTREGADO",
+      "5": "REEMBOLSADO"
+     },
+     "descripcion": "Estado en que se encuentra el pedido; CANCELADO y REEMBOLSADO son finales.",
+     "fuentes": [
+      "esquema:pedidos.estado",
+      "codigo:Estado",
+      "requisitos:RN-02"
+     ]
+    },
+    {
+     "id": "canal",
+     "columna": "canal",
+     "tipo": "enumerado",
+     "unidad": null,
+     "valores": {
+      "web": "WEB",
+      "app": "APP",
+      "qa": "PRUEBAS"
+     },
+     "descripcion": "Canal por el que entró el pedido; 'qa' es el canal de pruebas del equipo y sus pedidos no son válidos.",
+     "fuentes": [
+      "esquema:pedidos.canal",
+      "requisitos:RN-03",
+      "codigo:CANAL_PRUEBAS"
+     ]
+    },
+    {
+     "id": "total",
+     "columna": "total",
+     "tipo": "dinero",
+     "unidad": "céntimos de euro",
+     "valores": null,
+     "descripcion": "Importe íntegro del pedido.",
+     "fuentes": [
+      "esquema:pedidos.total",
+      "requisitos:RN-01",
+      "codigo:CENTIMOS_POR_EURO"
+     ]
+    },
+    {
+     "id": "creado_en",
+     "columna": "creado_en",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora en que se creó el pedido.",
+     "fuentes": [
+      "esquema:pedidos.creado_en"
+     ]
+    },
+    {
+     "id": "pagado_en",
+     "columna": "pagado_en",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora del pago; es la fecha que asigna el pedido a un periodo.",
+     "fuentes": [
+      "esquema:pedidos.pagado_en",
+      "requisitos:RN-04"
+     ]
+    },
+    {
+     "id": "enviado_en",
+     "columna": "enviado_en",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora en que se envió el pedido.",
+     "fuentes": [
+      "esquema:pedidos.enviado_en"
+     ]
+    },
+    {
+     "id": "entregado_en",
+     "columna": "entregado_en",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora de la entrega; desde ella se cuenta el plazo de reembolso.",
+     "fuentes": [
+      "esquema:pedidos.entregado_en",
+      "requisitos:RN-06"
+     ]
+    },
+    {
+     "id": "deleted_at",
+     "columna": "deleted_at",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora en que se borró el pedido; vacío si no está borrado.",
+     "fuentes": [
+      "esquema:pedidos.deleted_at",
+      "requisitos:RN-03"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:pedidos",
+    "requisitos:glosario:Pedido"
+   ]
+  },
+  {
+   "id": "PedidoValido",
+   "descripcion": "Pedido que cuenta para el negocio: no está borrado y no viene del canal de pruebas.",
+   "subclase_de": "Pedido",
+   "tabla": "pedidos",
+   "clave": "id",
+   "condicion": "deleted_at IS NULL AND canal <> 'qa'",
+   "propiedades": [],
+   "fuentes": [
+    "requisitos:glosario:Pedido válido",
+    "requisitos:RN-03",
+    "codigo:CANAL_PRUEBAS",
+    "esquema:pedidos.deleted_at",
+    "esquema:pedidos.canal"
+   ]
+  },
+  {
+   "id": "LineaPedido",
+   "descripcion": "Cada uno de los libros incluidos en un pedido, con su cantidad y su precio unitario.",
+   "subclase_de": null,
+   "tabla": "lineas_pedido",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Identificador de la línea.",
+     "fuentes": [
+      "esquema:lineas_pedido.id"
+     ]
+    },
+    {
+     "id": "cantidad",
+     "columna": "cantidad",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Número de ejemplares del libro en la línea.",
+     "fuentes": [
+      "esquema:lineas_pedido.cantidad"
+     ]
+    },
+    {
+     "id": "precio_unitario",
+     "columna": "precio_unitario",
+     "tipo": "dinero",
+     "unidad": "céntimos de euro",
+     "valores": null,
+     "descripcion": "Precio de un ejemplar en esta línea.",
+     "fuentes": [
+      "esquema:lineas_pedido.precio_unitario",
+      "requisitos:RN-01",
+      "codigo:CENTIMOS_POR_EURO"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:lineas_pedido",
+    "requisitos:glosario:Pedido"
+   ]
+  },
+  {
+   "id": "Reembolso",
+   "descripcion": "Devolución del importe íntegro de un pedido ya entregado, registrada con su fecha y su motivo.",
+   "subclase_de": null,
+   "tabla": "reembolsos",
+   "clave": "id",
+   "condicion": null,
+   "propiedades": [
+    {
+     "id": "id",
+     "columna": "id",
+     "tipo": "entero",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Identificador del reembolso.",
+     "fuentes": [
+      "esquema:reembolsos.id"
+     ]
+    },
+    {
+     "id": "importe",
+     "columna": "importe",
+     "tipo": "dinero",
+     "unidad": "céntimos de euro",
+     "valores": null,
+     "descripcion": "Importe devuelto, que es siempre el importe íntegro del pedido.",
+     "fuentes": [
+      "esquema:reembolsos.importe",
+      "requisitos:RN-01",
+      "requisitos:RN-06"
+     ]
+    },
+    {
+     "id": "motivo",
+     "columna": "motivo",
+     "tipo": "texto",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Motivo por el que se hizo el reembolso.",
+     "fuentes": [
+      "esquema:reembolsos.motivo",
+      "requisitos:RN-06"
+     ]
+    },
+    {
+     "id": "creado_en",
+     "columna": "creado_en",
+     "tipo": "fecha",
+     "unidad": null,
+     "valores": null,
+     "descripcion": "Fecha y hora del reembolso; es la que lo asigna a un periodo al calcular los ingresos.",
+     "fuentes": [
+      "esquema:reembolsos.creado_en",
+      "requisitos:RN-06",
+      "requisitos:RN-04"
+     ]
+    }
+   ],
+   "fuentes": [
+    "esquema:reembolsos",
+    "requisitos:glosario:Reembolso",
+    "requisitos:RN-06"
+   ]
+  }
+ ],
+ "relaciones": [
+  {
+   "id": "escritoPor",
+   "dominio": "Libro",
+   "rango": "Autor",
+   "columna": "libros.autor_id",
+   "descripcion": "Autor del libro; puede faltar, porque hay un libro sin autor asignado.",
+   "fuentes": [
+    "esquema:libros.autor_id"
+   ]
+  },
+  {
+   "id": "publicadoPor",
+   "dominio": "Libro",
+   "rango": "Editorial",
+   "columna": "libros.editorial_id",
+   "descripcion": "Editorial que publica el libro.",
+   "fuentes": [
+    "esquema:libros.editorial_id"
+   ]
+  },
+  {
+   "id": "realizadoPor",
+   "dominio": "Pedido",
+   "rango": "Cliente",
+   "columna": "pedidos.cliente_id",
+   "descripcion": "Cliente que hizo el pedido.",
+   "fuentes": [
+    "esquema:pedidos.cliente_id",
+    "requisitos:glosario:Pedido"
+   ]
+  },
+  {
+   "id": "perteneceA",
+   "dominio": "LineaPedido",
+   "rango": "Pedido",
+   "columna": "lineas_pedido.pedido_id",
+   "descripcion": "Pedido del que forma parte la línea.",
+   "fuentes": [
+    "esquema:lineas_pedido.pedido_id"
+   ]
+  },
+  {
+   "id": "incluyeLibro",
+   "dominio": "LineaPedido",
+   "rango": "Libro",
+   "columna": "lineas_pedido.libro_id",
+   "descripcion": "Libro que se encarga en la línea.",
+   "fuentes": [
+    "esquema:lineas_pedido.libro_id"
+   ]
+  },
+  {
+   "id": "reembolsaA",
+   "dominio": "Reembolso",
+   "rango": "Pedido",
+   "columna": "reembolsos.pedido_id",
+   "descripcion": "Pedido cuyo importe se devuelve; cada pedido tiene como mucho un reembolso.",
+   "fuentes": [
+    "esquema:reembolsos.pedido_id",
+    "requisitos:RN-06"
+   ]
+  }
+ ],
+ "terminos": [
+  {
+   "id": "ingresos",
+   "nombre": "Ingresos",
+   "sinonimos": [
+    "facturación",
+    "ventas netas"
+   ],
+   "definicion": "Dinero cobrado en un periodo, descontados los reembolsos: suma de los importes de los pedidos válidos (no borrados y que no son del canal de pruebas) pagados dentro del periodo y que no están cancelados, menos el importe de los reembolsos hechos dentro del periodo. Cada pedido se asigna al periodo por su fecha de pago, no por la de creación ni la de entrega. El resultado está en céntimos de euro; para mostrarlo en euros se divide entre 100.",
+   "parametros": [
+    {
+     "nombre": "desde",
+     "descripcion": "Primer día del periodo, incluido, AAAA-MM-DD",
+     "ejemplo": "2026-07-01"
+    },
+    {
+     "nombre": "hasta",
+     "descripcion": "Último día del periodo, incluido, AAAA-MM-DD",
+     "ejemplo": "2026-07-31"
+    }
+   ],
+   "sql": "SELECT\n  COALESCE((SELECT SUM(p.total)\n            FROM pedidos p\n            WHERE p.deleted_at IS NULL AND p.canal <> 'qa'\n              AND p.estado <> 3\n              AND p.pagado_en IS NOT NULL\n              AND date(p.pagado_en) BETWEEN :desde AND :hasta), 0)\n  -\n  COALESCE((SELECT SUM(r.importe)\n            FROM reembolsos r JOIN pedidos p ON p.id = r.pedido_id\n            WHERE p.deleted_at IS NULL AND p.canal <> 'qa'\n              AND date(r.creado_en) BETWEEN :desde AND :hasta), 0)\n  AS valor",
+   "unidad": "céntimos de euro",
+   "fuentes": [
+    "requisitos:glosario:Ingresos",
+    "requisitos:RN-04",
+    "requisitos:RN-03",
+    "requisitos:RN-01",
+    "codigo:SQL_INGRESOS",
+    "codigo:ingresos"
+   ],
+   "certificado": true,
+   "certificado_por": "Docente del curso",
+   "certificado_el": "2026-12-15"
+  },
+  {
+   "id": "cliente_activo",
+   "nombre": "Cliente activo",
+   "sinonimos": [
+    "cliente recurrente"
+   ],
+   "definicion": "Número de clientes activos en una fecha F. Un cliente está activo en F si su cuenta no está borrada, no es un empleado y tiene al menos un pedido válido (no borrado y que no es del canal de pruebas), no cancelado, pagado entre F menos 90 días y F, ambos días incluidos.",
+   "parametros": [
+    {
+     "nombre": "fecha",
+     "descripcion": "Fecha F en la que se mide, AAAA-MM-DD",
+     "ejemplo": "2026-10-31"
+    }
+   ],
+   "sql": "SELECT COUNT(DISTINCT c.id) AS valor\nFROM clientes c JOIN pedidos p ON p.cliente_id = c.id\nWHERE c.deleted_at IS NULL AND c.tipo <> 'empleado'\n  AND p.deleted_at IS NULL AND p.canal <> 'qa'\n  AND p.estado <> 3\n  AND p.pagado_en IS NOT NULL\n  AND date(p.pagado_en) BETWEEN date(:fecha, '-90 days') AND :fecha",
+   "unidad": "clientes",
+   "fuentes": [
+    "requisitos:glosario:Cliente activo",
+    "requisitos:RN-05",
+    "requisitos:RN-03",
+    "codigo:SQL_CLIENTES_ACTIVOS",
+    "codigo:clientes_activos",
+    "codigo:DIAS_CLIENTE_ACTIVO",
+    "codigo:TIPO_EMPLEADO"
+   ],
+   "certificado": true,
+   "certificado_por": "Docente del curso",
+   "certificado_el": "2026-12-15"
+  }
+ ],
+ "acciones": [
+  {
+   "id": "reembolsar_pedido",
+   "clase": "Pedido",
+   "descripcion": "Devuelve el importe íntegro de un pedido entregado hace 30 días naturales o menos, registra el reembolso con su fecha y motivo y deja el pedido en REEMBOLSADO.",
+   "parametros": [
+    {
+     "nombre": "motivo",
+     "descripcion": "Por qué se reembolsa el pedido",
+     "obligatorio": true
+    }
+   ],
+   "precondiciones": [
+    {
+     "id": "existe",
+     "sql": "SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id)",
+     "mensaje": "No existe ningún pedido con ese número.",
+     "fuente": "esquema:pedidos.id"
+    },
+    {
+     "id": "esta_entregado",
+     "sql": "SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id AND estado = 4)",
+     "mensaje": "Solo se puede reembolsar un pedido ENTREGADO, y este pedido está en otro estado.",
+     "fuente": "requisitos:RN-06"
+    },
+    {
+     "id": "dentro_de_plazo",
+     "sql": "SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id AND entregado_en IS NOT NULL AND julianday(:hoy) - julianday(date(entregado_en)) <= 30)",
+     "mensaje": "Han pasado más de 30 días naturales desde la entrega, así que el plazo de reembolso ha terminado.",
+     "fuente": "requisitos:RN-06"
+    },
+    {
+     "id": "sin_reembolso_previo",
+     "sql": "SELECT NOT EXISTS(SELECT 1 FROM reembolsos WHERE pedido_id = :id)",
+     "mensaje": "Este pedido ya tiene un reembolso, y un pedido se reembolsa como mucho una vez.",
+     "fuente": "requisitos:RN-06"
+    }
+   ],
+   "efectos": [
+    "INSERT INTO reembolsos (pedido_id, importe, motivo, creado_en) SELECT id, total, :motivo, :ahora FROM pedidos WHERE id = :id",
+    "UPDATE pedidos SET estado = 5 WHERE id = :id"
+   ],
+   "fuentes": [
+    "requisitos:RN-06",
+    "requisitos:RN-02",
+    "requisitos:glosario:Reembolso",
+    "codigo:reembolsar",
+    "codigo:DIAS_REEMBOLSO",
+    "codigo:Estado"
+   ],
+   "certificado": true,
+   "certificado_por": "Docente del curso",
+   "certificado_el": "2026-12-15"
+  },
+  {
+   "id": "cancelar_pedido",
+   "clase": "Pedido",
+   "descripcion": "Cancela un pedido que todavía no se ha enviado, es decir, que está CREADO o PAGADO.",
+   "parametros": [],
+   "precondiciones": [
+    {
+     "id": "existe",
+     "sql": "SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id)",
+     "mensaje": "No existe ningún pedido con ese número.",
+     "fuente": "esquema:pedidos.id"
+    },
+    {
+     "id": "esta_creado_o_pagado",
+     "sql": "SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id AND estado IN (0, 1))",
+     "mensaje": "Solo se puede cancelar un pedido CREADO o PAGADO. Si ya se ha enviado, el cliente debe esperar a recibirlo y pedir un reembolso.",
+     "fuente": "requisitos:RN-07"
+    }
+   ],
+   "efectos": [
+    "UPDATE pedidos SET estado = 3 WHERE id = :id"
+   ],
+   "fuentes": [
+    "requisitos:RN-07",
+    "requisitos:RN-02",
+    "codigo:cancelar",
+    "codigo:Estado"
+   ],
+   "certificado": true,
+   "certificado_por": "Docente del curso",
+   "certificado_el": "2026-12-15"
+  }
+ ],
+ "conflictos": [
+  {
+   "id": "C-1",
+   "tema": "Si un pedido ya ENVIADO se puede cancelar.",
+   "segun_requisitos": "RN-07 dice que un pedido solo se puede cancelar si está CREADO o PAGADO y que una vez enviado ya no se cancela. RN-02 lo confirma: los únicos pasos a CANCELADO son CREADO → CANCELADO y PAGADO → CANCELADO.",
+   "segun_codigo": "La tabla de transiciones de app/reglas.py incluye ENVIADO → CANCELADO además de ENVIADO → ENTREGADO. La función cancelar cita RN-07 en su único rechazo (\"Un pedido %s no se puede cancelar\"), pero la evidencia no muestra qué estados comprueba; si se guía por esa tabla, deja cancelar pedidos enviados.",
+   "propuesta": "Mantener la versión de los requisitos, que es la que recoge la acción cancelar_pedido de este borrador (solo CREADO o PAGADO), y quitar ENVIADO → CANCELADO de las transiciones del código. RN-07 es explícita y da la alternativa para el cliente (esperar la entrega y pedir un reembolso). Conviene revisar además si ya hay pedidos cancelados después de enviarse (estado 3 con enviado_en relleno).",
+   "decision": "Manda el requisito RN-07. La ontología no deja cancelar pedidos enviados y se abre una incidencia para corregir el backend."
+  }
+ ],
+ "preguntas_abiertas": [
+  "¿Se puede reembolsar o cancelar un pedido que no es válido (borrado o del canal 'qa')? RN-06 y RN-07 no lo dicen y la función reembolsar y la función cancelar no muestran ningún rechazo por ese motivo; el borrador no lo impide.",
+  "¿Cómo se cuentan exactamente los 30 días de RN-06: por días naturales entre la fecha de entrega y la de hoy (como hace el borrador) o por horas transcurridas desde entregado_en? La evidencia del código solo muestra el mensaje de rechazo, no la comparación.",
+  "¿Qué guarda la función reembolsar en reembolsos.creado_en? Recibe el parámetro hoy (una fecha), pero los datos existentes llevan fecha y hora; el borrador guarda :ahora.",
+  "¿El motivo del reembolso es obligatorio? RN-06 dice que el reembolso queda registrado con su motivo y no hay ningún reembolso sin él, pero la función reembolsar no muestra ningún rechazo por motivo vacío; el borrador lo marca como obligatorio.",
+  "¿Los motivos de reembolso son una lista cerrada ('Llegó dañado', 'No era lo esperado', 'Pedido duplicado') o texto libre? ¿Alguno recibe un trato especial?",
+  "¿Los pedidos de empleados cuentan en los ingresos? RN-04 no los excluye (RN-05 solo los excluye de cliente activo), así que el borrador los cuenta.",
+  "¿Los pedidos de un cliente con la cuenta borrada siguen contando en los ingresos? RN-03 habla solo del pedido borrado, no del cliente borrado; el borrador los cuenta.",
+  "¿Los clientes de tipo 'empresa' reciben algún trato distinto al de los particulares? Ninguna regla los menciona.",
+  "¿El formato del libro (papel o ebook) cambia alguna regla? Por ejemplo, si un pedido de ebooks pasa por ENVIADO y ENTREGADO o si se puede reembolsar igual que uno en papel.",
+  "¿Cómo se calcula pedidos.total? Ninguna regla dice que sea la suma de cantidad por precio_unitario de sus líneas, ni si incluye gastos de envío, impuestos o descuentos.",
+  "¿lineas_pedido.precio_unitario es el precio del libro en el momento de la compra y puede diferir de libros.precio?",
+  "¿Puede un libro no tener autor? Hay un libro con autor_id vacío.",
+  "¿Qué operaciones pasan un pedido a PAGADO, ENVIADO y ENTREGADO y rellenan pagado_en, enviado_en y entregado_en? El backend analizado solo tiene reembolsar y cancelar como operaciones que escriben, por eso no hay acciones para esos cambios.",
+  "¿Qué comprueba exactamente la función integridad y qué se hace con lo que encuentra? Por ejemplo, hay líneas con cantidad 40 y un pedido con total 99600 céntimos.",
+  "Cuando se cancela un pedido PAGADO, ¿se devuelve el dinero y dónde queda registrado? La cancelación no crea ningún reembolso y RN-04 simplemente deja de contar el pedido.",
+  "¿Quién puede borrar un pedido o una cuenta de cliente, y con qué criterio? Las evidencias solo dicen que lo borrado no cuenta.",
+  "¿En qué zona horaria están guardadas las fechas? Afecta a qué día se asigna un pago o un reembolso hecho cerca de medianoche."
+ ],
+ "version": 1
+}

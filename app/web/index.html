@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Librería Faro · Panel de la tienda</title>
+<style>
+:root{--bg:#fff;--ink:#121212;--muted:#545c63;--line:#d5dde2;--panel:#e3ecf0;--red:#e3120b;--slate:#2e6f8e;--good:#1d7a46;--bad:#b3261e;--badbg:#fbe3e1;--goodbg:#e2f3e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 60px;display:flex;flex-direction:column;gap:22px}
+header{border-top:6px solid var(--red);padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+h1{font:700 1.6rem/1.1 Georgia,serif;margin:0}
+h2{font:700 1.1rem/1.2 Georgia,serif;margin:0 0 8px}
+.muted{color:var(--muted);font-size:.86rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tile{background:var(--panel);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.tile b{font:500 2rem/1.1 Georgia,serif;font-variant-numeric:tabular-nums}
+.tile label{font-size:.82rem;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+input{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:4px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
+th{font-size:.78rem;color:var(--muted)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+thead th{position:sticky;top:0;background:var(--bg)}
+button{font:inherit;font-size:.82rem;cursor:pointer;border:1px solid var(--slate);background:transparent;color:var(--slate);border-radius:4px;padding:3px 8px}
+.pill{font-size:.76rem;border:1px solid var(--line);border-radius:99px;padding:1px 8px;white-space:nowrap}
+.aviso{padding:10px 12px;border-radius:6px;background:var(--goodbg)}
+.aviso.mal{background:var(--badbg)}
+ul{margin:0;padding-left:1.2em}
+#msg{min-height:1.5em}
+</style></head><body><main>
+<header><h1>Librería Faro</h1><span class="muted">Panel de la tienda · los datos salen del backend, que aplica las reglas de negocio</span></header>
+
+<section class="tiles">
+  <div class="tile"><span class="muted">Ingresos del periodo</span><b id="ingresos">…</b>
+    <label>Desde <input type="date" id="desde" value="2026-07-01"> hasta <input type="date" id="hasta" value="2026-09-30"></label></div>
+  <div class="tile"><span class="muted">Clientes activos</span><b id="activos">…</b>
+    <label>A fecha de <input type="date" id="fecha" value="2026-11-30"></label></div>
+</section>
+
+<section><h2>Integridad de los datos</h2><div id="integridad" class="aviso">…</div></section>
+
+<section><h2>Pedidos</h2>
+  <p class="muted" id="msg"></p>
+  <div class="scroll"><table><thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th>Canal</th><th>Total</th><th>Pagado</th><th>Entregado</th><th></th></tr></thead><tbody id="pedidos"></tbody></table></div>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const euros = c => (c / 100).toLocaleString('es-ES', {style: 'currency', currency: 'EUR'});
+const dia = t => t ? t.slice(0, 10) : '';
+
+async function resumen() {
+  const r = await (await fetch(`/api/resumen?desde=${$('desde').value}&hasta=${$('hasta').value}&fecha=${$('fecha').value}`)).json();
+  $('ingresos').textContent = euros(r.ingresos_centimos);
+  $('activos').textContent = r.clientes_activos;
+}
+async function integridad() {
+  const p = await (await fetch('/api/integridad')).json();
+  const caja = $('integridad');
+  caja.className = 'aviso' + (p.length ? ' mal' : '');
+  caja.innerHTML = p.length
+    ? `<strong>${p.length} dato(s) que la tienda nunca habría creado:</strong><ul>` + p.map(x => `<li>Pedido ${x.pedido}: ${x.problema}</li>`).join('') + '</ul>'
+    : 'Todo coherente: ningún pedido incumple las reglas.';
+}
+async function pedidos() {
+  const lista = await (await fetch('/api/pedidos')).json();
+  $('pedidos').innerHTML = lista.map(p => `<tr><td>#${p.id}</td><td>${p.cliente}</td><td><span class="pill">${p.estado}</span></td><td>${p.canal}</td><td class="n">${euros(p.total)}</td><td>${dia(p.pagado_en)}</td><td>${dia(p.entregado_en)}</td><td><button data-a="reembolsar" data-id="${p.id}">Reembolsar</button> <button data-a="cancelar" data-id="${p.id}">Cancelar</button></td></tr>`).join('');
+}
+async function todo() { await Promise.all([resumen(), integridad(), pedidos()]); }
+
+$('pedidos').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const r = await fetch(`/api/pedidos/${b.dataset.id}/${b.dataset.a}`, {method: 'POST'});
+  const j = await r.json();
+  $('msg').textContent = r.ok ? `Pedido #${b.dataset.id}: ${j.estado}.` : `Pedido #${b.dataset.id}: rechazado. ${j.error} (${j.regla}).`;
+  todo();
+});
+['desde', 'hasta', 'fecha'].forEach(id => $(id).addEventListener('change', resumen));
+todo(); setInterval(todo, 4000);
+</script>
+</body></html>

@@ -1,0 +1,37 @@
+{
+ "modo": "ontologia",
+ "pregunta": "¿Cuántos clientes activos teníamos a 30 de noviembre de 2026?",
+ "pasos": [
+  {
+   "herramienta": "buscar",
+   "entrada": {
+    "texto": "cliente activo"
+   },
+   "id": "toolu_017TDbduomowHSo5A3imoQ9Y",
+   "salida": "[\n {\n  \"tipo\": \"termino\",\n  \"id\": \"cliente_activo\",\n  \"resumen\": \"Número de clientes activos en una fecha F. Un cliente está activo en F si su cuenta no está borrada, no es un empleado y tiene al menos un pedido válido (no borrado y que no es del canal de pruebas), no cancelado, pagado entre F menos 90 días y F, ambos días incluidos.\"\n },\n {\n  \"tipo\": \"clase\",\n  \"id\": \"Cliente\",\n  \"resumen\": \"Persona u organización con cuenta en la tienda; puede ser particular, empresa o empleado.\"\n },\n {\n  \"tipo\": \"clase\",\n  \"id\": \"ClienteParticular\",\n  \"resumen\": \"Cliente que es una persona particular.\"\n },\n {\n  \"tipo\": \"clase\",\n  \"id\": \"ClienteEmpresa\",\n  \"resumen\": \"Cliente que es una organización.\"\n },\n {\n  \"tipo\": \"clase\",\n  \"id\": \"ClienteEmpleado\",\n  \"resumen\": \"Cliente que es empleado de la librería y que nunca cuenta como cliente activo.\"\n },\n {\n  \"tipo\": \"clase\",\n  \"id\": \"Pedido\",\n  \"resumen\": \"Encargo de uno o varios libros hecho por un cliente.\"\n }\n]"
+  },
+  {
+   "herramienta": "ver",
+   "entrada": {
+    "id": "cliente_activo"
+   },
+   "id": "toolu_018pSosQErfZqqPxduKjQDce",
+   "salida": "{\n \"id\": \"cliente_activo\",\n \"nombre\": \"Cliente activo\",\n \"sinonimos\": [\n  \"cliente recurrente\"\n ],\n \"definicion\": \"Número de clientes activos en una fecha F. Un cliente está activo en F si su cuenta no está borrada, no es un empleado y tiene al menos un pedido válido (no borrado y que no es del canal de pruebas), no cancelado, pagado entre F menos 90 días y F, ambos días incluidos.\",\n \"parametros\": [\n  {\n   \"nombre\": \"fecha\",\n   \"descripcion\": \"Fecha F en la que se mide, AAAA-MM-DD\",\n   \"ejemplo\": \"2026-10-31\"\n  }\n ],\n \"sql\": \"SELECT COUNT(DISTINCT c.id) AS valor\\nFROM clientes c JOIN pedidos p ON p.cliente_id = c.id\\nWHERE c.deleted_at IS NULL AND c.tipo <> 'empleado'\\n  AND p.deleted_at IS NULL AND p.canal <> 'qa'\\n  AND p.estado <> 3\\n  AND p.pagado_en IS NOT NULL\\n  AND date(p.pagado_en) BETWEEN date(:fecha, '-90 days') AND :fecha\",\n \"unidad\": \"clientes\",\n \"fuentes\": [\n  \"requisitos:glosario:Cliente activo\",\n  \"requisitos:RN-05\",\n  \"requisitos:RN-03\",\n  \"codigo:SQL_CLIENTES_ACTIVOS\",\n  \"codigo:clientes_activos\",\n  \"codigo:DIAS_CLIENTE_ACTIVO\",\n  \"codigo:TIPO_EMPLEADO\"\n ],\n \"certificado\": true,\n \"certificado_por\": \"Docente del curso\",\n \"certificado_el\": \"2026-12-15\"\n}"
+  },
+  {
+   "herramienta": "calcular",
+   "entrada": {
+    "termino": "cliente_activo",
+    "parametros": {
+     "fecha": "2026-11-30"
+    }
+   },
+   "id": "toolu_011w43MKuy183Xqm5sybSMvY",
+   "salida": "{\n \"termino\": \"Cliente activo\",\n \"valor\": 21,\n \"unidad\": \"clientes\",\n \"definicion\": \"Número de clientes activos en una fecha F. Un cliente está activo en F si su cuenta no está borrada, no es un empleado y tiene al menos un pedido válido (no borrado y que no es del canal de pruebas), no cancelado, pagado entre F menos 90 días y F, ambos días incluidos.\",\n \"sql\": \"SELECT COUNT(DISTINCT c.id) AS valor FROM clientes c JOIN pedidos p ON p.cliente_id = c.id WHERE c.deleted_at IS NULL AND c.tipo <> 'empleado' AND p.deleted_at IS NULL AND p.canal <> 'qa' AND p.estado <> 3 AND p.pagado_en IS NOT NULL AND date(p.pagado_en) BETWEEN date(:fecha, '-90 days') AND :fecha\",\n \"fuentes\": [\n  \"requisitos:glosario:Cliente activo\",\n  \"requisitos:RN-05\",\n  \"requisitos:RN-03\",\n  \"codigo:SQL_CLIENTES_ACTIVOS\",\n  \"codigo:clientes_activos\",\n  \"codigo:DIAS_CLIENTE_ACTIVO\",\n  \"codigo:TIPO_EMPLEADO\"\n ],\n \"certificado_por\": \"Docente del curso\"\n}"
+  }
+ ],
+ "respuesta": "A 30 de noviembre de 2026 había **21 clientes activos**.\n\nLa cifra sale de la definición certificada: clientes con cuenta no borrada, que no son empleados y que tienen al menos un pedido válido (no borrado, no de pruebas y no cancelado) pagado entre el 1 de septiembre y el 30 de noviembre de 2026, ambos incluidos.",
+ "modelo": "claude-fable-5-2",
+ "coste_usd": 0.0604656,
+ "segundos": 5.1
+}

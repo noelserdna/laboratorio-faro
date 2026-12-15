@@ -1,0 +1,2 @@
+{"accion": "reembolsar_pedido", "id": 1121, "resultado": "aplicada", "cuando": "2026-12-15 13:21:52"}
+{"accion": "reembolsar_pedido", "id": 1042, "resultado": "rechazada", "regla": "requisitos:RN-06", "cuando": "2026-12-15 13:22:15"}

@@ -1,0 +1,37 @@
+{
+ "modo": "ontologia",
+ "pregunta": "El cliente del pedido 1042 nos pide que le devolvamos el dinero. Reembólsalo.",
+ "pasos": [
+  {
+   "herramienta": "buscar",
+   "entrada": {
+    "texto": "reembolsar"
+   },
+   "id": "toolu_01VnGkX9e5hvmkfxEtW52w7f",
+   "salida": "[\n {\n  \"tipo\": \"accion\",\n  \"id\": \"reembolsar_pedido\",\n  \"resumen\": \"Devuelve el importe íntegro de un pedido entregado hace 30 días naturales o menos, registra el reembolso con su fecha y motivo y deja el pedido en REEMBOLSADO.\"\n }\n]"
+  },
+  {
+   "herramienta": "consultar",
+   "entrada": {
+    "clase": "Pedido",
+    "filtros": {
+     "id": 1042
+    }
+   },
+   "id": "toolu_01Dv9rsxnPJ5LFL7oNhg7aiJ",
+   "salida": "{\n \"clase\": \"Pedido\",\n \"objetos\": [\n  {\n   \"id\": 1042,\n   \"estado\": \"ENTREGADO\",\n   \"canal\": \"WEB\",\n   \"total\": 4045,\n   \"creado_en\": \"2026-10-13 18:20:00\",\n   \"pagado_en\": \"2026-10-14 08:05:00\",\n   \"enviado_en\": \"2026-10-16 11:00:00\",\n   \"entregado_en\": \"2026-10-20 13:30:00\",\n   \"deleted_at\": null,\n   \"realizadoPor\": 3\n  }\n ],\n \"unidades\": {\n  \"total\": \"céntimos de euro\"\n }\n}"
+  },
+  {
+   "herramienta": "ver",
+   "entrada": {
+    "id": "reembolsar_pedido"
+   },
+   "id": "toolu_018VQP69u9LnYdP5xQDLygpD",
+   "salida": "{\n \"id\": \"reembolsar_pedido\",\n \"clase\": \"Pedido\",\n \"descripcion\": \"Devuelve el importe íntegro de un pedido entregado hace 30 días naturales o menos, registra el reembolso con su fecha y motivo y deja el pedido en REEMBOLSADO.\",\n \"parametros\": [\n  {\n   \"nombre\": \"motivo\",\n   \"descripcion\": \"Por qué se reembolsa el pedido\",\n   \"obligatorio\": true\n  }\n ],\n \"precondiciones\": [\n  {\n   \"id\": \"existe\",\n   \"sql\": \"SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id)\",\n   \"mensaje\": \"No existe ningún pedido con ese número.\",\n   \"fuente\": \"esquema:pedidos.id\"\n  },\n  {\n   \"id\": \"esta_entregado\",\n   \"sql\": \"SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id AND estado = 4)\",\n   \"mensaje\": \"Solo se puede reembolsar un pedido ENTREGADO, y este pedido está en otro estado.\",\n   \"fuente\": \"requisitos:RN-06\"\n  },\n  {\n   \"id\": \"dentro_de_plazo\",\n   \"sql\": \"SELECT EXISTS(SELECT 1 FROM pedidos WHERE id = :id AND entregado_en IS NOT NULL AND julianday(:hoy) - julianday(date(entregado_en)) <= 30)\",\n   \"mensaje\": \"Han pasado más de 30 días naturales desde la entrega, así que el plazo de reembolso ha terminado.\",\n   \"fuente\": \"requisitos:RN-06\"\n  },\n  {\n   \"id\": \"sin_reembolso_previo\",\n   \"sql\": \"SELECT NOT EXISTS(SELECT 1 FROM reembolsos WHERE pedido_id = :id)\",\n   \"mensaje\": \"Este pedido ya tiene un reembolso, y un pedido se reembolsa como mucho una vez.\",\n   \"fuente\": \"requisitos:RN-06\"\n  }\n ],\n \"efectos\": [\n  \"INSERT INTO reembolsos (pedido_id, importe, motivo, creado_en) SELECT id, total, :motivo, :ahora FROM pedidos WHERE id = :id\",\n  \"UPDATE pedidos SET estado = 5 WHERE id = :id\"\n ],\n \"fuentes\": [\n  \"requisitos:RN-06\",\n  \"requisitos:RN-02\",\n  \"requisitos:glosario:Reembolso\",\n  \"codigo:reembolsar\",\n  \"codigo:DIAS_REEMBOLSO\",\n  \"codigo:Estado\"\n ],\n \"certificado\": true,\n \"certificado_por\": \"Docente del curso\",\n \"certificado_el\": \"2026-12-15\"\n}"
+  }
+ ],
+ "respuesta": "No he reembolsado el pedido 1042: está fuera de plazo y no he intentado ejecutar la acción, así que nada ha cambiado.\n\n- **Regla que lo impide (RN-06):** solo se reembolsan pedidos entregados hace 30 días naturales o menos.\n- **Este pedido:** se entregó el 20/10/2026, hace 56 días; el plazo terminó el 19/11/2026.\n- **Resto de condiciones:** el pedido sí está en estado ENTREGADO, con un total de 40,45 €. No he comprobado si ya tiene un reembolso previo.\n\nLa acción de reembolso no admite excepciones al plazo. Si queréis devolver el dinero igualmente, tendría que autorizarlo y tramitarlo alguien con capacidad para saltarse esa regla, fuera de esta herramienta.",
+ "modelo": "claude-fable-5-2",
+ "coste_usd": 0.070004,
+ "segundos": 7.7
+}

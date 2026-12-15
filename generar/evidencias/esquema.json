@@ -1,0 +1,545 @@
+{
+ "tablas": [
+  {
+   "tabla": "autores",
+   "filas": 4,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 4,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 4
+    },
+    {
+     "columna": "nombre",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 4,
+     "nulos": 0,
+     "minimo": "Bruno Ferrán",
+     "maximo": "Mateo Ruano",
+     "valores": [
+      "Bruno Ferrán",
+      "Inés Calvo",
+      "Lucía Arrieta",
+      "Mateo Ruano"
+     ]
+    },
+    {
+     "columna": "ciudad_nacimiento",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 4,
+     "nulos": 0,
+     "minimo": "Girona",
+     "maximo": "Valparaíso",
+     "valores": [
+      "Girona",
+      "Oporto",
+      "Santiago",
+      "Valparaíso"
+     ]
+    },
+    {
+     "columna": "pais",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 3,
+     "nulos": 0,
+     "minimo": "Chile",
+     "maximo": "Portugal",
+     "valores": [
+      "Chile",
+      "España",
+      "Portugal"
+     ]
+    }
+   ]
+  },
+  {
+   "tabla": "clientes",
+   "filas": 30,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 30,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 30
+    },
+    {
+     "columna": "nombre",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 30,
+     "nulos": 0,
+     "minimo": "Adrián Coll",
+     "maximo": "Óscar Mena"
+    },
+    {
+     "columna": "email",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 30,
+     "nulos": 0,
+     "minimo": "cliente01@libreriafaro.example",
+     "maximo": "cliente30@libreriafaro.example"
+    },
+    {
+     "columna": "tipo",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 3,
+     "nulos": 0,
+     "minimo": "empleado",
+     "maximo": "particular",
+     "valores": [
+      "empleado",
+      "empresa",
+      "particular"
+     ]
+    },
+    {
+     "columna": "alta_en",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 26,
+     "nulos": 0,
+     "minimo": "2026-01-19 00:00:00",
+     "maximo": "2026-06-08 00:00:00"
+    },
+    {
+     "columna": "deleted_at",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 1,
+     "nulos": 28,
+     "minimo": "2026-10-05 09:00:00",
+     "maximo": "2026-10-05 09:00:00",
+     "valores": [
+      null,
+      "2026-10-05 09:00:00"
+     ]
+    }
+   ]
+  },
+  {
+   "tabla": "editoriales",
+   "filas": 2,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 2,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 2
+    },
+    {
+     "columna": "nombre",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 2,
+     "nulos": 0,
+     "minimo": "Ediciones Brújula",
+     "maximo": "Editorial Marea",
+     "valores": [
+      "Ediciones Brújula",
+      "Editorial Marea"
+     ]
+    },
+    {
+     "columna": "ciudad",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 2,
+     "nulos": 0,
+     "minimo": "Barcelona",
+     "maximo": "Lisboa",
+     "valores": [
+      "Barcelona",
+      "Lisboa"
+     ]
+    }
+   ]
+  },
+  {
+   "tabla": "libros",
+   "filas": 7,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 7,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 7
+    },
+    {
+     "columna": "titulo",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 7,
+     "nulos": 0,
+     "minimo": "Atlas de lo pequeño",
+     "maximo": "Sin firma",
+     "valores": [
+      "Atlas de lo pequeño",
+      "Cuaderno de mareas",
+      "La sal del puerto",
+      "Los faros apagados",
+      "Mapa de niebla",
+      "Ruido blanco",
+      "Sin firma"
+     ]
+    },
+    {
+     "columna": "autor_id",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": "autores.id",
+     "valores_distintos": 4,
+     "nulos": 1,
+     "minimo": 1,
+     "maximo": 4
+    },
+    {
+     "columna": "editorial_id",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": "editoriales.id",
+     "valores_distintos": 2,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 2
+    },
+    {
+     "columna": "formato",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 2,
+     "nulos": 0,
+     "minimo": "ebook",
+     "maximo": "papel",
+     "valores": [
+      "ebook",
+      "papel"
+     ]
+    },
+    {
+     "columna": "precio",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 7,
+     "nulos": 0,
+     "minimo": 749,
+     "maximo": 2490,
+     "valores": [
+      749,
+      899,
+      1200,
+      1790,
+      1895,
+      2150,
+      2490
+     ]
+    }
+   ]
+  },
+  {
+   "tabla": "lineas_pedido",
+   "filas": 236,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 236,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 236
+    },
+    {
+     "columna": "pedido_id",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": "pedidos.id",
+     "valores_distintos": 121,
+     "nulos": 0,
+     "minimo": 1001,
+     "maximo": 1121
+    },
+    {
+     "columna": "libro_id",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": "libros.id",
+     "valores_distintos": 7,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 7
+    },
+    {
+     "columna": "cantidad",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 3,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 40,
+     "valores": [
+      1,
+      2,
+      40
+     ]
+    },
+    {
+     "columna": "precio_unitario",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 7,
+     "nulos": 0,
+     "minimo": 749,
+     "maximo": 2490,
+     "valores": [
+      749,
+      899,
+      1200,
+      1790,
+      1895,
+      2150,
+      2490
+     ]
+    }
+   ]
+  },
+  {
+   "tabla": "pedidos",
+   "filas": 121,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 121,
+     "nulos": 0,
+     "minimo": 1001,
+     "maximo": 1121
+    },
+    {
+     "columna": "cliente_id",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": "clientes.id",
+     "valores_distintos": 28,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 30
+    },
+    {
+     "columna": "estado",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 6,
+     "nulos": 0,
+     "minimo": 0,
+     "maximo": 5,
+     "valores": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "columna": "canal",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 3,
+     "nulos": 0,
+     "minimo": "app",
+     "maximo": "web",
+     "valores": [
+      "app",
+      "qa",
+      "web"
+     ]
+    },
+    {
+     "columna": "total",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 80,
+     "nulos": 0,
+     "minimo": 749,
+     "maximo": 99600
+    },
+    {
+     "columna": "creado_en",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 121,
+     "nulos": 0,
+     "minimo": "2026-06-20 09:50:00",
+     "maximo": "2026-12-05 12:00:00"
+    },
+    {
+     "columna": "pagado_en",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 109,
+     "nulos": 12,
+     "minimo": "2026-06-21 03:50:00",
+     "maximo": "2026-12-06 12:00:00"
+    },
+    {
+     "columna": "enviado_en",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 106,
+     "nulos": 15,
+     "minimo": "2026-06-23 15:09:00",
+     "maximo": "2026-12-08 12:00:00"
+    },
+    {
+     "columna": "entregado_en",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 103,
+     "nulos": 18,
+     "minimo": "2026-06-26 03:50:00",
+     "maximo": "2026-12-10 12:00:00"
+    },
+    {
+     "columna": "deleted_at",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 4,
+     "nulos": 117,
+     "minimo": "2026-07-11 08:41:00",
+     "maximo": "2026-11-05 23:40:00",
+     "valores": [
+      null,
+      "2026-07-11 08:41:00",
+      "2026-08-19 10:54:00",
+      "2026-09-27 17:10:00",
+      "2026-11-05 23:40:00"
+     ]
+    }
+   ]
+  },
+  {
+   "tabla": "reembolsos",
+   "filas": 11,
+   "columnas": [
+    {
+     "columna": "id",
+     "tipo": "INTEGER",
+     "clave": true,
+     "apunta_a": null,
+     "valores_distintos": 11,
+     "nulos": 0,
+     "minimo": 1,
+     "maximo": 11
+    },
+    {
+     "columna": "pedido_id",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": "pedidos.id",
+     "valores_distintos": 11,
+     "nulos": 0,
+     "minimo": 1008,
+     "maximo": 1100
+    },
+    {
+     "columna": "importe",
+     "tipo": "INTEGER",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 11,
+     "nulos": 0,
+     "minimo": 1498,
+     "maximo": 6998
+    },
+    {
+     "columna": "motivo",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 3,
+     "nulos": 0,
+     "minimo": "Llegó dañado",
+     "maximo": "Pedido duplicado",
+     "valores": [
+      "Llegó dañado",
+      "No era lo esperado",
+      "Pedido duplicado"
+     ]
+    },
+    {
+     "columna": "creado_en",
+     "tipo": "TEXT",
+     "clave": false,
+     "apunta_a": null,
+     "valores_distintos": 11,
+     "nulos": 0,
+     "minimo": "2026-07-10 05:47:00",
+     "maximo": "2026-11-25 09:18:00"
+    }
+   ]
+  }
+ ],
+ "preguntas_abiertas": [
+  "clientes.tipo toma los valores ['empleado', 'empresa', 'particular']. ¿Alguno recibe un trato especial?",
+  "clientes.deleted_at tiene valor en 2 filas. ¿Esas filas cuentan o no?",
+  "libros.formato toma los valores ['ebook', 'papel']. ¿Alguno recibe un trato especial?",
+  "libros.precio va de 749 a 2490. ¿En qué unidad está?",
+  "lineas_pedido.precio_unitario va de 749 a 2490. ¿En qué unidad está?",
+  "pedidos.estado solo toma los valores [0, 1, 2, 3, 4, 5]. ¿Qué significa cada uno?",
+  "pedidos.canal toma los valores ['app', 'qa', 'web']. ¿Alguno recibe un trato especial?",
+  "pedidos.total va de 749 a 99600. ¿En qué unidad está?",
+  "pedidos.deleted_at tiene valor en 4 filas. ¿Esas filas cuentan o no?",
+  "pedidos tiene varias fechas (creado_en, pagado_en, enviado_en, entregado_en). ¿Cuál manda al asignar un periodo?",
+  "reembolsos.importe va de 1498 a 6998. ¿En qué unidad está?",
+  "reembolsos.motivo toma los valores ['Llegó dañado', 'No era lo esperado', 'Pedido duplicado']. ¿Alguno recibe un trato especial?"
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "fichero": "requisitos.md",
+ "glosario": [
+  {
+   "termino": "Cliente",
+   "sinonimos": [
+    "comprador"
+   ],
+   "definicion": "Persona u organización con cuenta en la tienda. Puede ser particular, empresa o empleado."
+  },
+  {
+   "termino": "Libro",
+   "sinonimos": [
+    "título",
+    "producto"
+   ],
+   "definicion": "Obra que se vende. Puede ser en papel o ebook."
+  },
+  {
+   "termino": "Pedido",
+   "sinonimos": [
+    "compra",
+    "orden"
+   ],
+   "definicion": "Encargo de uno o varios libros hecho por un cliente."
+  },
+  {
+   "termino": "Pedido válido",
+   "sinonimos": [
+    "pedido real"
+   ],
+   "definicion": "Pedido que cuenta para el negocio. Ver RN-03."
+  },
+  {
+   "termino": "Reembolso",
+   "sinonimos": [
+    "devolución"
+   ],
+   "definicion": "Devolución del importe íntegro de un pedido ya entregado. Ver RN-06."
+  },
+  {
+   "termino": "Ingresos",
+   "sinonimos": [
+    "facturación",
+    "ventas netas"
+   ],
+   "definicion": "Dinero cobrado en un periodo, descontados los reembolsos. Ver RN-04."
+  },
+  {
+   "termino": "Cliente activo",
+   "sinonimos": [
+    "cliente recurrente"
+   ],
+   "definicion": "Cliente que ha comprado hace poco. Ver RN-05."
+  }
+ ],
+ "reglas": [
+  {
+   "id": "RN-01",
+   "titulo": "Importes en céntimos",
+   "texto": "Todos los importes se guardan como números enteros de céntimos de euro.\nUn libro de 18,95 € se guarda como `1895`. Al mostrar un importe a una persona\nse divide entre 100."
+  },
+  {
+   "id": "RN-02",
+   "titulo": "Estados de un pedido",
+   "texto": "Un pedido está siempre en uno de estos seis estados: CREADO, PAGADO, ENVIADO,\nENTREGADO, CANCELADO o REEMBOLSADO. Los únicos cambios permitidos son:\n\n- CREADO → PAGADO\n- PAGADO → ENVIADO\n- ENVIADO → ENTREGADO\n- CREADO → CANCELADO y PAGADO → CANCELADO (ver RN-07)\n- ENTREGADO → REEMBOLSADO (ver RN-06)\n\nCANCELADO y REEMBOLSADO son estados finales."
+  },
+  {
+   "id": "RN-03",
+   "titulo": "Pedido válido",
+   "texto": "Un pedido es válido si no está borrado y no viene del canal de pruebas (`qa`),\nque es el que usa el equipo para probar la tienda. Los pedidos que no son\nválidos no cuentan en ninguna cifra del negocio."
+  },
+  {
+   "id": "RN-04",
+   "titulo": "Ingresos de un periodo",
+   "texto": "Los ingresos de un periodo son la suma de los importes de los pedidos válidos\npagados dentro del periodo y que no están cancelados, menos el importe de los\nreembolsos hechos dentro del periodo. Un pedido se asigna al periodo por su\nfecha de pago, no por la de creación ni la de entrega."
+  },
+  {
+   "id": "RN-05",
+   "titulo": "Cliente activo",
+   "texto": "Un cliente está activo en una fecha F si cumple todo esto:\n\n- Su cuenta no está borrada.\n- No es un empleado.\n- Tiene al menos un pedido válido, no cancelado, pagado entre F menos 90 días\n  y F, ambos días incluidos."
+  },
+  {
+   "id": "RN-06",
+   "titulo": "Reembolso",
+   "texto": "Un pedido se puede reembolsar solo si está ENTREGADO y han pasado 30 días\nnaturales o menos desde la entrega. El reembolso es siempre por el importe\níntegro del pedido, queda registrado con su fecha y motivo, y el pedido pasa a\nREEMBOLSADO. Un pedido se reembolsa como mucho una vez."
+  },
+  {
+   "id": "RN-07",
+   "titulo": "Cancelación",
+   "texto": "Un pedido se puede cancelar solo si está CREADO o PAGADO. Una vez enviado ya\nno se cancela: el cliente debe esperar a recibirlo y pedir un reembolso."
+  }
+ ]
+}

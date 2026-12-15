@@ -1,0 +1,38 @@
+{
+ "modo": "ontologia",
+ "pregunta": "¿Cuánto ingresó Librería Faro en el tercer trimestre de 2026?",
+ "pasos": [
+  {
+   "herramienta": "buscar",
+   "entrada": {
+    "texto": "ingresos"
+   },
+   "id": "toolu_011MPVYFDgLtPCSafV2QmYky",
+   "salida": "[\n {\n  \"tipo\": \"termino\",\n  \"id\": \"ingresos\",\n  \"resumen\": \"Dinero cobrado en un periodo, descontados los reembolsos: suma de los importes de los pedidos válidos (no borrados y que no son del canal de pruebas) pagados dentro del periodo y que no están cancelados, menos el importe de los reembolsos hechos dentro del periodo. Cada pedido se asigna al periodo por su fecha de pago, no por la de creación ni la de entrega. El resultado está en céntimos de euro; para mostrarlo en euros se divide entre 100.\"\n }\n]"
+  },
+  {
+   "herramienta": "ver",
+   "entrada": {
+    "id": "ingresos"
+   },
+   "id": "toolu_01Gc2gWEr8NLWwUtmbuw4qw6",
+   "salida": "{\n \"id\": \"ingresos\",\n \"nombre\": \"Ingresos\",\n \"sinonimos\": [\n  \"facturación\",\n  \"ventas netas\"\n ],\n \"definicion\": \"Dinero cobrado en un periodo, descontados los reembolsos: suma de los importes de los pedidos válidos (no borrados y que no son del canal de pruebas) pagados dentro del periodo y que no están cancelados, menos el importe de los reembolsos hechos dentro del periodo. Cada pedido se asigna al periodo por su fecha de pago, no por la de creación ni la de entrega. El resultado está en céntimos de euro; para mostrarlo en euros se divide entre 100.\",\n \"parametros\": [\n  {\n   \"nombre\": \"desde\",\n   \"descripcion\": \"Primer día del periodo, incluido, AAAA-MM-DD\",\n   \"ejemplo\": \"2026-07-01\"\n  },\n  {\n   \"nombre\": \"hasta\",\n   \"descripcion\": \"Último día del periodo, incluido, AAAA-MM-DD\",\n   \"ejemplo\": \"2026-07-31\"\n  }\n ],\n \"sql\": \"SELECT\\n  COALESCE((SELECT SUM(p.total)\\n            FROM pedidos p\\n            WHERE p.deleted_at IS NULL AND p.canal <> 'qa'\\n              AND p.estado <> 3\\n              AND p.pagado_en IS NOT NULL\\n              AND date(p.pagado_en) BETWEEN :desde AND :hasta), 0)\\n  -\\n  COALESCE((SELECT SUM(r.importe)\\n            FROM reembolsos r JOIN pedidos p ON p.id = r.pedido_id\\n            WHERE p.deleted_at IS NULL AND p.canal <> 'qa'\\n              AND date(r.creado_en) BETWEEN :desde AND :hasta), 0)\\n  AS valor\",\n \"unidad\": \"céntimos de euro\",\n \"fuentes\": [\n  \"requisitos:glosario:Ingresos\",\n  \"requisitos:RN-04\",\n  \"requisitos:RN-03\",\n  \"requisitos:RN-01\",\n  \"codigo:SQL_INGRESOS\",\n  \"codigo:ingresos\"\n ],\n \"certificado\": true,\n \"certificado_por\": \"Docente del curso\",\n \"certificado_el\": \"2026-12-15\"\n}"
+  },
+  {
+   "herramienta": "calcular",
+   "entrada": {
+    "termino": "ingresos",
+    "parametros": {
+     "desde": "2026-07-01",
+     "hasta": "2026-09-30"
+    }
+   },
+   "id": "toolu_016iHUhgX4NL49YUQdmbqDm4",
+   "salida": "{\n \"termino\": \"Ingresos\",\n \"valor\": 218341,\n \"unidad\": \"céntimos de euro\",\n \"definicion\": \"Dinero cobrado en un periodo, descontados los reembolsos: suma de los importes de los pedidos válidos (no borrados y que no son del canal de pruebas) pagados dentro del periodo y que no están cancelados, menos el importe de los reembolsos hechos dentro del periodo. Cada pedido se asigna al periodo por su fecha de pago, no por la de creación ni la de entrega. El resultado está en céntimos de euro; para mostrarlo en euros se divide entre 100.\",\n \"sql\": \"SELECT COALESCE((SELECT SUM(p.total) FROM pedidos p WHERE p.deleted_at IS NULL AND p.canal <> 'qa' AND p.estado <> 3 AND p.pagado_en IS NOT NULL AND date(p.pagado_en) BETWEEN :desde AND :hasta), 0) - COALESCE((SELECT SUM(r.importe) FROM reembolsos r JOIN pedidos p ON p.id = r.pedido_id WHERE p.deleted_at IS NULL AND p.canal <> 'qa' AND date(r.creado_en) BETWEEN :desde AND :hasta), 0) AS valor\",\n \"fuentes\": [\n  \"requisitos:glosario:Ingresos\",\n  \"requisitos:RN-04\",\n  \"requisitos:RN-03\",\n  \"requisitos:RN-01\",\n  \"codigo:SQL_INGRESOS\",\n  \"codigo:ingresos\"\n ],\n \"certificado_por\": \"Docente del curso\"\n}"
+  }
+ ],
+ "respuesta": "Librería Faro ingresó **2.183,41 €** en el tercer trimestre de 2026 (del 1 de julio al 30 de septiembre).\n\nLa cifra sale del término certificado «Ingresos» (218.341 céntimos de euro):\n\n- **Qué suma:** el importe de los pedidos pagados dentro del trimestre, asignados por su fecha de pago.\n- **Qué excluye:** los pedidos cancelados, los borrados y los del canal de pruebas.\n- **Qué resta:** los reembolsos hechos dentro del trimestre.",
+ "modelo": "claude-fable-5-2",
+ "coste_usd": 0.059053800000000004,
+ "segundos": 5.9
+}

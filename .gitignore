@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Se crea con: python3 datos/crear_bd.py
+datos/faro.db
+
+# Registro de auditoría de tus propias pruebas
+ontologia/auditoria.jsonl
