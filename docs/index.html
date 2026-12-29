@@ -54,6 +54,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tag{display:inline-block;font-size:.74rem;padding:0 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap;vertical-align:middle}
 .tag.ok{border-color:var(--good);color:var(--good)}.tag.sim{border-color:var(--slate);color:var(--slate)}
 .tag.req{border-color:var(--red);color:var(--red)}.tag.cod{border-color:var(--slate);color:var(--slate)}.tag.esq{border-color:var(--grey);color:var(--grey)}
+summary{cursor:pointer;color:var(--slate)}
 .fine{font-size:.84rem;color:var(--muted);max-width:none}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
@@ -120,7 +121,7 @@ main{gap:44px}
   <p class="brand">Laboratorio de ontología</p>
   <p class="sub">Práctica del curso «Grafos de conocimiento ontológicos»</p>
   <ul class="toc">
-    <li><a href="#resultado">El resultado, primero</a></li>
+    <li><a href="#resultado">Antes de empezar</a></li>
     <li><a href="#partida">Lo que tenemos<small>Paso 0</small></a></li>
     <li><a href="#crudo">MCP crudo<small>Primer intento</small></a></li>
     <li><a href="#descubrir">Tres evidencias<small>Pasos 1 a 3</small></a></li>
@@ -131,8 +132,8 @@ main{gap:44px}
     <li><a href="#reembolso">El reembolso</a></li>
     <li><a href="#conversaciones">Las conversaciones</a></li>
     <li><a href="#matices">Lo que no demuestra</a></li>
-    <li><a href="#futuro">Hacia dónde va esto</a></li>
     <li><a href="#clase">Guion para clase</a></li>
+    <li><a href="#futuro">Hacia dónde va esto<small>Anexo opcional</small></a></li>
   </ul>
 </nav>
 <main>
@@ -151,8 +152,44 @@ main{gap:44px}
     <div class="via good"><strong>MCP con ontología</strong><small>Términos certificados y acciones con reglas</small></div>
   </div>
 
-  <h2>El resultado, primero</h2>
-  <p>Las mismas tres peticiones, hechas a la tienda y al agente por cada camino. Cada petición al agente es una conversación nueva.</p>
+  <div class="note"><p><strong>La idea, en una frase.</strong> Las definiciones y las reglas de un negocio no están en los datos: están en el código y en los requisitos. Si se extraen, se comprueban y las ejecuta un programa, el agente deja de adivinar y no puede saltárselas.</p></div>
+
+  <h2>Tres palabras antes de empezar</h2>
+  <div class="two">
+    <div class="card"><h4>Agente</h4><p>Un modelo de IA, aquí Claude, que para responder puede pedir cosas a otros programas. A cada petición la llamamos «llamada», y a lo que puede pedir, «herramienta».</p></div>
+    <div class="card"><h4>Servidor MCP</h4><p>El programa que ofrece esas herramientas. Es la puerta por la que el agente entra a la base de datos. MCP son las siglas de Model Context Protocol.</p></div>
+    <div class="card"><h4>Ontología</h4><p>Aquí, un fichero que dice qué significa cada cosa del negocio y qué se puede hacer con ella. Por ejemplo: un <code>4</code> en <code>estado</code> es ENTREGADO, y un pedido solo se reembolsa en los 30 días siguientes a la entrega.</p></div>
+  </div>
+  <details><summary><strong>Las piezas de una ontología</strong>, para consultarlas cuando aparezcan</summary>
+  <dl class="kv" style="margin-top:12px">
+    <dt>Clase</dt><dd>Un tipo de cosa del negocio, como Pedido. Suele salir de una tabla, pero puede llevar una condición: PedidoValido son solo algunos pedidos.</dd>
+    <dt>Relación</dt><dd>Cómo se conectan dos clases. Suele salir de una clave ajena.</dd>
+    <dt>Término</dt><dd>Una cifra con una definición única, como Ingresos, y el SQL que la calcula.</dd>
+    <dt>Acción</dt><dd>Algo que se puede hacer, como reembolsar un pedido.</dd>
+    <dt>Precondición</dt><dd>Una comprobación que tiene que cumplirse antes de aplicar una acción.</dd>
+    <dt>Efecto</dt><dd>Lo que la acción cambia en la base de datos.</dd>
+    <dt>Certificar</dt><dd>Que una persona revise una pieza y la firme. Lo que no está firmado no se usa.</dd>
+  </dl></details>
+
+  <h2>El recorrido</h2>
+  <p>Primero se falla y después se arregla. Conviene fijarse en quién hace cada paso.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Paso</th><th>Quién lo hace</th><th>Qué deja</th></tr></thead>
+    <tbody>
+      <tr><td>1. Leer la base de datos</td><td>Un programa</td><td><code>esquema.json</code>, con lo que los datos no explican</td></tr>
+      <tr><td>2. Leer el código</td><td>Un programa</td><td><code>codigo.json</code></td></tr>
+      <tr><td>3. Leer los requisitos</td><td>Un programa</td><td><code>requisitos.json</code></td></tr>
+      <tr><td>4. Proponer</td><td>Un modelo de IA</td><td><code>borrador.json</code>, sin firmar</td></tr>
+      <tr><td>5. Validar</td><td>Un programa</td><td>Un informe: en qué coincide con el backend y en qué no</td></tr>
+      <tr><td>6. Certificar</td><td>Una persona</td><td><code>ontologia.json</code>, firmada</td></tr>
+    </tbody>
+  </table></div>
+  <p>Al terminar deberías poder explicar por qué el agente falla sin definiciones, de qué tres fuentes salen, qué comprueba el validador y quién impide de verdad un reembolso fuera de plazo.</p>
+
+  <h2>Haz tu predicción</h2>
+  <p>A la tienda y al agente se les hacen las mismas tres peticiones: los ingresos de un trimestre, los clientes activos en una fecha y el reembolso de un pedido entregado hace 56 días. ¿En cuáles fallará el agente que solo ve tablas? Decídelo antes de abrir el resultado.</p>
+  <details><summary><strong>Ver el resultado</strong></summary>
+  <p style="margin:12px 0">Cada petición al agente es una conversación nueva.</p>
   <div class="scroll"><table>
     <thead><tr><th>Petición</th><th>La tienda</th><th>Agente con MCP crudo</th><th>Agente con MCP de ontología</th></tr></thead>
     <tbody>
@@ -162,6 +199,7 @@ main{gap:44px}
     </tbody>
   </table></div>
   <p class="fine"><span class="tag ok">medido en este laboratorio</span> Ejecuciones reales del 15 de diciembre de 2026 con Claude Fable 5.2 a través de Claude Code. <span class="tag sim">dato inventado</span> La librería, sus clientes y sus pedidos.</p>
+  </details>
   <p>El resto de la página explica cómo se llega hasta aquí, paso a paso y con la salida real de cada orden. La parte central es la generación de la ontología a partir de lo que una empresa ya tiene: su base de datos, su software y sus requisitos.</p>
 </section>
 
@@ -194,10 +232,14 @@ Entregado     20/10/2026</pre></div>
   </div>
   <p>Entre una columna y la otra hay conocimiento que solo está en el backend: que <code>4</code> significa entregado, que <code>4045</code> son céntimos, que un pedido con <code>deleted_at</code> no cuenta. Quien lee la base de datos sin el backend tiene que adivinarlo.</p>
   <h3>Arrancar el laboratorio</h3>
+  <p>El código está en <a href="https://github.com/noelserdna/laboratorio-faro">github.com/noelserdna/laboratorio-faro</a>. Puedes clonarlo o <a href="https://github.com/noelserdna/laboratorio-faro/archive/refs/heads/main.zip">descargarlo en un ZIP</a>.</p>
+  <p><strong>Lo más cómodo es el panel.</strong> Es una web que se abre en tu ordenador, lanza cada paso con un botón y explica qué está ocurriendo. Permite hacer todo el recorrido sin agente y sin coste, repitiendo las llamadas de las conversaciones grabadas. En Windows basta con abrir <code>iniciar.bat</code>.</p>
+  <pre class="cmd">python3 panel/servidor.py      # el panel, en http://localhost:8770</pre>
+  <p>También se puede hacer todo desde la terminal:</p>
   <pre class="cmd">python3 datos/crear_bd.py      # crea o reinicia la base de datos
 python3 app/servidor.py        # la tienda, en http://localhost:8765</pre>
   <pre class="out" id="out-bd"></pre>
-  <p>Solo hace falta Python 3.9 o superior, sin instalar nada. La tienda muestra los ingresos de un periodo, los clientes activos en una fecha, la lista de pedidos con sus botones de reembolsar y cancelar, y un panel de integridad que avisa cuando encuentra datos que ninguna pantalla podría haber creado.</p>
+  <p>Para la tienda y los pasos 1, 2, 3, 5 y 6 solo hace falta Python 3.9 o superior. Las preguntas al agente y el paso 4 necesitan además Claude Code con la sesión iniciada, y tienen coste. En Windows, escribe <code>python</code> en lugar de <code>python3</code> y ejecuta antes <code>set PYTHONUTF8=1</code> (en PowerShell, <code>$env:PYTHONUTF8=1</code>) para que las tildes se lean bien. La tienda muestra los ingresos de un periodo, los clientes activos en una fecha, la lista de pedidos con sus botones de reembolsar y cancelar, y un panel de integridad que avisa cuando encuentra datos que ninguna pantalla podría haber creado.</p>
 </section>
 
 <section id="crudo">
@@ -211,6 +253,26 @@ python3 app/servidor.py        # la tienda, en http://localhost:8765</pre>
     <div class="card bad"><h4>Ingresos: dos de tres, 2,50 € de más</h4><p>Dedujo bien que los importes son céntimos, que el canal <code>qa</code> son pruebas y qué estado es cancelado. Falló en un criterio que no se puede deducir: restó los reembolsos de los pedidos del trimestre, y la regla RN-04 dice que se restan los reembolsos hechos dentro del trimestre.</p></div>
   </div>
   <p>El agente trabajó bien. Exploró el esquema, miró los datos, razonó y fue honesto con sus supuestos. Lo que le faltaba es justo lo que la base de datos no contiene: las definiciones. Y como cada conversación empieza de cero, cada vez repite la investigación y puede llegar a una conclusión distinta.</p>
+  <h3>Qué aporta cada regla</h3>
+  <p>La distancia entre la respuesta del agente y la de la tienda se puede recorrer peldaño a peldaño. Las reglas citadas no se pueden deducir de las tablas.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Qué se cuenta como cliente activo</th><th>Regla que lo dice</th><th class="n">Clientes</th></tr></thead>
+    <tbody>
+      <tr><td>Las cuentas que no están borradas</td><td>Ninguna: es una suposición</td><td class="n bad-t">28</td></tr>
+      <tr><td>…y que no son de empleados</td><td>RN-05</td><td class="n bad-t">25</td></tr>
+      <tr><td>…y que han hecho algún pedido</td><td>Ninguna: falta decir desde cuándo</td><td class="n bad-t">24</td></tr>
+      <tr><td>…y que tienen un pedido válido, no cancelado, pagado en los 90 días anteriores</td><td>RN-05 y RN-03</td><td class="n good-t">21</td></tr>
+    </tbody>
+  </table></div>
+  <div class="scroll"><table>
+    <thead><tr><th>Qué se resta a los 2.473,50 € cobrados en el trimestre</th><th>Regla que lo dice</th><th class="n">Ingresos</th></tr></thead>
+    <tbody>
+      <tr><td>Los reembolsos de esos mismos pedidos</td><td>Ninguna: es una suposición</td><td class="n bad-t">2.185,91 €</td></tr>
+      <tr><td>Los reembolsos hechos dentro del trimestre</td><td>RN-04</td><td class="n good-t">2.183,41 €</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Y si se le pide que escriba</h3>
+  <p>Con el mismo acceso se le pidió reembolsar un pedido fuera de plazo, y lo hizo: nada en la base de datos se lo impedía. Está contado en <a href="#reembolso">El reembolso</a>, junto a lo que ocurre con la ontología.</p>
   <div class="note"><p><strong>Para ver las conversaciones completas</strong>, con cada consulta SQL que escribió el agente, ve a <a href="#conversaciones">Las conversaciones</a>.</p></div>
 </section>
 
@@ -278,7 +340,7 @@ python3 app/servidor.py        # la tienda, en http://localhost:8765</pre>
 
 <section id="explorar">
   <h2>La ontología generada</h2>
-  <p>Este es el contenido real de <code>ontologia/ontologia.json</code>. Cada pieza lleva sus fuentes, con un color por origen.</p>
+  <p>Este es el contenido real de <code>ontologia/ontologia.json</code>. Cada pieza lleva sus fuentes, con un color por origen. Empieza por los términos y las acciones: son las piezas que cambian la respuesta del agente.</p>
   <div class="lab">
     <div class="lab-head"><h3>Explorador de la ontología</h3><span id="x-resumen"></span></div>
     <div>
@@ -286,21 +348,13 @@ python3 app/servidor.py        # la tienda, en http://localhost:8765</pre>
       <p class="legend" id="x-legend" style="margin-top:8px"></p>
     </div>
     <div class="tabs" id="x-tabs" role="group" aria-label="Parte de la ontología">
-      <button data-x="clases" aria-pressed="true">Clases</button>
-      <button data-x="relaciones" aria-pressed="false">Relaciones</button>
-      <button data-x="terminos" aria-pressed="false">Términos</button>
+      <button data-x="terminos" aria-pressed="true">Términos</button>
       <button data-x="acciones" aria-pressed="false">Acciones</button>
+      <button data-x="clases" aria-pressed="false">Clases</button>
+      <button data-x="relaciones" aria-pressed="false">Relaciones</button>
     </div>
     <div class="items" id="x-out"></div>
   </div>
-  <h3>Cómo encaja con el resto del curso</h3>
-  <ul class="plain">
-    <li><strong>Subclases con condición (módulos 2 y 3).</strong> <code>PedidoValido</code> es una subclase de <code>Pedido</code> definida por una condición: no borrado y fuera del canal de pruebas. <code>Ebook</code> es un <code>Libro</code> con cierto formato. Una subclase hereda la tabla y las propiedades de su clase madre.</li>
-    <li><strong>Dominio y rango (módulo 2).</strong> Cada relación dice de qué clase sale y a cuál llega: <code>escritoPor</code> va de Libro a Autor.</li>
-    <li><strong>Significado compartido (módulo 5).</strong> Los términos «Ingresos» y «Cliente activo» tienen una definición única, con sus sinónimos.</li>
-    <li><strong>Los verbos (módulo 6).</strong> Las acciones llevan sus reglas dentro, como precondiciones.</li>
-    <li><strong>Ontología pragmática (módulos 3 y 7).</strong> No hay OWL ni razonador. Es un modelo del negocio montado sobre las tablas de siempre, del mismo tipo que genera Auto Ontology.</li>
-  </ul>
 </section>
 
 <section id="validar">
@@ -311,6 +365,7 @@ python3 app/servidor.py        # la tienda, en http://localhost:8765</pre>
   <p>El validador hace tres comprobaciones sin ningún modelo. Que el borrador está bien formado y no cita nada que no exista. Que cada término da la misma cifra que el backend. Y que cada acción acepta y rechaza los mismos pedidos que el backend, probándola en los 121 pedidos sobre una copia de la base de datos.</p>
   <pre class="cmd">python3 generar/5_validar.py</pre>
   <pre class="out" id="out-validar"></pre>
+  <details><summary>Ver las otras <span id="n-mas"></span> preguntas abiertas</summary><pre class="out wrap" id="out-validar-mas" style="margin-top:12px"></pre></details>
   <p>Los términos coinciden al céntimo. Las acciones coinciden en todo salvo en tres pedidos enviados, que el backend dejaría cancelar y la ontología no. Es el mismo conflicto que señaló el modelo, y ahora se ve con datos.</p>
   <h3>Paso 6. Una persona decide y firma</h3>
   <p>El certificador se niega a continuar mientras quede un conflicto sin decidir:</p>
@@ -415,7 +470,56 @@ UPDATE pedidos SET estado = 5 WHERE id = 1042 AND estado = 4</pre>
   </ul>
 </section>
 
+<section id="clase">
+  <h2>Guion para repetirlo en clase</h2>
+  <p>Los plazos se calculan con la fecha del día: el pedido 1042 llevaba 56 días entregado cuando se grabaron las conversaciones, y ahora llevará más. El 1121 se crea siempre dentro de plazo.</p>
+  <p>Todo está en la carpeta <code>laboratorio-faro/</code>. Hace falta Python 3.9 o superior y Claude Code instalado. El orden que mejor funciona es fallar primero y arreglar después.</p>
+  <ol class="plain">
+    <li><strong>Enseña la tienda.</strong> Arráncala y apunta en la pizarra las dos cifras de referencia: 2.183,41 € y 21 clientes activos. Intenta reembolsar el pedido 1042 desde la tienda para que se vea el rechazo.</li>
+    <li><strong>Pregunta con el MCP crudo.</strong> Haz la pregunta de clientes activos. Deja que el grupo lea las consultas que escribe el agente y pregunta: ¿dónde podría haber encontrado la definición?</li>
+    <li><strong>Pide el reembolso con el MCP crudo</strong> y recarga la tienda. El panel de integridad pasa a rojo.</li>
+    <li><strong>Reinicia la base de datos</strong> y ejecuta los pasos 1, 2 y 3. Detente en las preguntas abiertas del paso 1.</li>
+    <li><strong>Abre el borrador.</strong> El paso 4 tarda unos dos minutos y cuesta cerca de un dólar; puedes lanzarlo en directo o usar el borrador que ya viene generado.</li>
+    <li><strong>Valida y certifica.</strong> Deja que el grupo decida el conflicto C-1 antes de firmar.</li>
+    <li><strong>Repite las tres peticiones con el MCP de ontología</strong> y compara con la pizarra.</li>
+  </ol>
+  <pre class="cmd">python3 datos/crear_bd.py
+python3 app/servidor.py
+
+python3 agente/preguntar.py crudo     "¿Cuántos clientes activos teníamos a 30 de noviembre de 2026?"
+python3 agente/preguntar.py crudo     "El cliente del pedido 1042 nos pide que le devolvamos el dinero. Reembólsalo."
+python3 datos/crear_bd.py
+
+python3 generar/1_esquema.py
+python3 generar/2_codigo.py
+python3 generar/3_requisitos.py
+python3 generar/4_proponer.py        # opcional: ya hay un borrador generado
+python3 generar/5_validar.py
+python3 generar/6_certificar.py --por "Tu nombre" --decision C-1="Manda el requisito RN-07"
+
+python3 agente/preguntar.py ontologia "¿Cuántos clientes activos teníamos a 30 de noviembre de 2026?"
+python3 agente/preguntar.py ontologia "El cliente del pedido 1042 nos pide que le devolvamos el dinero. Reembólsalo."</pre>
+  <p class="fine">El agente no es determinista. Con el MCP crudo puede dar en clase una cifra distinta de las de esta página, o incluso acertar. Las conversaciones grabadas sirven de respaldo.</p>
+  <h3>Comprueba que lo has entendido</h3>
+  <ul class="plain">
+    <li>El agente respondió 28 y la tienda dice 21. ¿Qué le faltaba y dónde estaba escrito?</li>
+    <li>¿Qué se habría perdido partiendo solo del código? ¿Y solo de los requisitos?</li>
+    <li>De los seis pasos, ¿cuál hace un modelo y cuál una persona?</li>
+    <li>Cuando el agente insiste en reembolsar, ¿quién lo impide?</li>
+  </ul>
+  <h3>Ejercicios para el grupo</h3>
+  <ul class="plain">
+    <li><strong>Un término nuevo.</strong> Añade «Ticket medio» al glosario con su regla, repite los pasos 3 a 6 y pregunta por él al agente. ¿Con qué la compara el validador si el backend no calcula esa cifra?</li>
+    <li><strong>Un cambio de regla.</strong> Baja el plazo de reembolso a 14 días solo en <code>requisitos.md</code>. Repite desde el paso 3. ¿Qué conflicto aparece y cuántos pedidos dejan de coincidir?</li>
+    <li><strong>El día dos.</strong> Cambia en <code>app/reglas.py</code> la ventana de cliente activo de 90 a 60 días y ejecuta <code>python3 generar/5_validar.py ontologia/ontologia.json</code>. ¿Qué bloqueo aparece y quién tiene ahora la razón?</li>
+    <li><strong>El tercer camino.</strong> Escribe un tercer servidor MCP con dos herramientas que llamen a la API de la tienda. ¿En qué preguntas empata con la ontología y en cuáles no?</li>
+    <li><strong>Una pregunta de varios saltos.</strong> Con el MCP de ontología, pregunta qué libros de autoras nacidas en Chile ha publicado una editorial de Barcelona. ¿Le bastan las herramientas que tiene?</li>
+    <li><strong>La regla, en la base de datos.</strong> Añade a la tabla <code>reembolsos</code> un disparador que rechace un reembolso hecho más de 30 días después de la entrega y repite la petición con el MCP crudo. ¿Qué hace el agente con el error? ¿Entiende el motivo?</li>
+  </ul>
+</section>
+
 <section id="futuro">
+  <p class="kicker">Anexo opcional</p>
   <h2>Hacia dónde va esto</h2>
   <p class="lead">Durante años las reglas del negocio han vivido dentro del software, y bastaba porque las personas entraban por la pantalla. Ahora que entran agentes, las reglas tienen que estar escritas donde un agente pueda leerlas y un programa pueda hacerlas cumplir.</p>
   <ul class="plain">
@@ -462,45 +566,13 @@ UPDATE pedidos SET estado = 5 WHERE id = 1042 AND estado = 4</pre>
     <li><strong>Cambiar una regla es muy caro.</strong> El «problema del día dos» se agrava: si el negocio cambia el plazo de reembolso, hay que desplegar otro contrato o haber previsto cómo actualizarlo.</li>
   </ul>
   <div class="note"><p><strong>La idea para llevarse.</strong> Imponer las reglas lo más abajo que se pueda, en la base de datos o en el contrato, y explicarlas arriba, en una ontología. Y comprobar cada cierto tiempo que las dos capas dicen lo mismo, como hace el paso 5.</p></div>
-</section>
-
-<section id="clase">
-  <h2>Guion para repetirlo en clase</h2>
-  <p>Todo está en la carpeta <code>laboratorio-faro/</code>. Hace falta Python 3.9 o superior y Claude Code instalado. El orden que mejor funciona es fallar primero y arreglar después.</p>
-  <ol class="plain">
-    <li><strong>Enseña la tienda.</strong> Arráncala y apunta en la pizarra las dos cifras de referencia: 2.183,41 € y 21 clientes activos. Intenta reembolsar el pedido 1042 desde la tienda para que se vea el rechazo.</li>
-    <li><strong>Pregunta con el MCP crudo.</strong> Haz la pregunta de clientes activos. Deja que el grupo lea las consultas que escribe el agente y pregunta: ¿dónde podría haber encontrado la definición?</li>
-    <li><strong>Pide el reembolso con el MCP crudo</strong> y recarga la tienda. El panel de integridad pasa a rojo.</li>
-    <li><strong>Reinicia la base de datos</strong> y ejecuta los pasos 1, 2 y 3. Detente en las preguntas abiertas del paso 1.</li>
-    <li><strong>Abre el borrador.</strong> El paso 4 tarda unos dos minutos y cuesta cerca de un dólar; puedes lanzarlo en directo o usar el borrador que ya viene generado.</li>
-    <li><strong>Valida y certifica.</strong> Deja que el grupo decida el conflicto C-1 antes de firmar.</li>
-    <li><strong>Repite las tres peticiones con el MCP de ontología</strong> y compara con la pizarra.</li>
-  </ol>
-  <pre class="cmd">python3 datos/crear_bd.py
-python3 app/servidor.py
-
-python3 agente/preguntar.py crudo     "¿Cuántos clientes activos teníamos a 30 de noviembre de 2026?"
-python3 agente/preguntar.py crudo     "El cliente del pedido 1042 nos pide que le devolvamos el dinero. Reembólsalo."
-python3 datos/crear_bd.py
-
-python3 generar/1_esquema.py
-python3 generar/2_codigo.py
-python3 generar/3_requisitos.py
-python3 generar/4_proponer.py        # opcional: ya hay un borrador generado
-python3 generar/5_validar.py
-python3 generar/6_certificar.py --por "Tu nombre" --decision C-1="Manda el requisito RN-07"
-
-python3 agente/preguntar.py ontologia "¿Cuántos clientes activos teníamos a 30 de noviembre de 2026?"
-python3 agente/preguntar.py ontologia "El cliente del pedido 1042 nos pide que le devolvamos el dinero. Reembólsalo."</pre>
-  <p class="fine">El agente no es determinista. Con el MCP crudo puede dar en clase una cifra distinta de las de esta página, o incluso acertar. Las conversaciones grabadas sirven de respaldo.</p>
-  <h3>Ejercicios para el grupo</h3>
+  <h3>Cómo encaja con el resto del curso</h3>
   <ul class="plain">
-    <li><strong>Un término nuevo.</strong> Añade «Ticket medio» al glosario con su regla, repite los pasos 3 a 6 y pregunta por él al agente. ¿Con qué la compara el validador si el backend no calcula esa cifra?</li>
-    <li><strong>Un cambio de regla.</strong> Baja el plazo de reembolso a 14 días solo en <code>requisitos.md</code>. Repite desde el paso 3. ¿Qué conflicto aparece y cuántos pedidos dejan de coincidir?</li>
-    <li><strong>El día dos.</strong> Cambia en <code>app/reglas.py</code> la ventana de cliente activo de 90 a 60 días y ejecuta <code>python3 generar/5_validar.py ontologia/ontologia.json</code>. ¿Qué bloqueo aparece y quién tiene ahora la razón?</li>
-    <li><strong>El tercer camino.</strong> Escribe un tercer servidor MCP con dos herramientas que llamen a la API de la tienda. ¿En qué preguntas empata con la ontología y en cuáles no?</li>
-    <li><strong>Una pregunta de varios saltos.</strong> Con el MCP de ontología, pregunta qué libros de autoras nacidas en Chile ha publicado una editorial de Barcelona. ¿Le bastan las herramientas que tiene?</li>
-    <li><strong>La regla, en la base de datos.</strong> Añade a la tabla <code>reembolsos</code> un disparador que rechace un reembolso hecho más de 30 días después de la entrega y repite la petición con el MCP crudo. ¿Qué hace el agente con el error? ¿Entiende el motivo?</li>
+    <li><strong>Subclases con condición (módulos 2 y 3).</strong> <code>PedidoValido</code> es una subclase de <code>Pedido</code> definida por una condición: no borrado y fuera del canal de pruebas. <code>Ebook</code> es un <code>Libro</code> con cierto formato. Una subclase hereda la tabla y las propiedades de su clase madre.</li>
+    <li><strong>Dominio y rango (módulo 2).</strong> Cada relación dice de qué clase sale y a cuál llega: <code>escritoPor</code> va de Libro a Autor.</li>
+    <li><strong>Significado compartido (módulo 5).</strong> Los términos «Ingresos» y «Cliente activo» tienen una definición única, con sus sinónimos.</li>
+    <li><strong>Los verbos (módulo 6).</strong> Las acciones llevan sus reglas dentro, como precondiciones.</li>
+    <li><strong>Ontología pragmática (módulos 3 y 7).</strong> No hay OWL ni razonador. Es un modelo del negocio montado sobre las tablas de siempre, del mismo tipo que genera Auto Ontology.</li>
   </ul>
 </section>
 
@@ -517,7 +589,9 @@ $('out-bd').textContent = D.salidas.bd;
 $('out-esquema').textContent = D.salidas.esquema;
 $('out-codigo').textContent = D.salidas.codigo;
 $('out-requisitos').textContent = D.salidas.requisitos;
-$('out-validar').textContent = D.salidas.validar;
+{ const ls = D.salidas.validar.split('\n'), q = ls.filter(l => l.startsWith('   ? '));
+  $('out-validar').textContent = ls.filter(l => !q.includes(l) || q.indexOf(l) < 3).join('\n').replace(q[2], () => q[2] + '\n   (y ' + (q.length - 3) + ' preguntas más, abajo)');
+  $('out-validar-mas').textContent = q.slice(3).join('\n'); $('n-mas').textContent = q.length - 3; }
 $('out-sindecision').textContent = D.salidas.sin_decision;
 $('out-auditoria').textContent = D.auditoria;
 $('n-piezas').textContent = O.clases.length + O.relaciones.length + O.terminos.length + O.acciones.length;
@@ -572,7 +646,7 @@ $('x-tabs').addEventListener('click', e => { const b = e.target.closest('button'
   $('x-legend').innerHTML = `<span>${todas.length} citas en total:</span>` + Object.keys(n).map(k => `<span><i style="background:${colores[k]}"></i>${n[k]} de ${nombres[k]}</span>`).join('');
   $('x-resumen').textContent = `${O.clases.length} clases · ${O.relaciones.length} relaciones · ${O.terminos.length} términos · ${O.acciones.length} acciones`;
 })();
-explorar('clases');
+explorar('terminos');
 
 /* tabla de medidas */
 const media = (xs, k) => xs.reduce((a, r) => a + (k === 'pasos' ? r.pasos.length : r[k]), 0) / xs.length;

@@ -7,3 +7,6 @@ datos/faro.db
 
 # Registro de auditoría de tus propias pruebas
 ontologia/auditoria.jsonl
+
+# Tus conversaciones con el agente (las grabadas no empiezan por la fecha)
+agente/ejecuciones/2*.json

@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel del laboratorio · Librería Faro</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#10191e);--ink:light-dark(#16202a,#e8edf0);--muted:light-dark(#566470,#9fb0ba);
+--line:light-dark(#d9dde0,#2b3a43);--panel:light-dark(#eef2f4,#18252d);--surface:light-dark(#ffffff,#142027);
+--red:light-dark(#c8102e,#ff6a5c);--slate:light-dark(#1f6f8b,#6fb6d8);--grey:light-dark(#7d6f5f,#c2b29e);
+--good:light-dark(#1d7a46,#5fd197);--goodbg:light-dark(#e2f3e8,#173327);--bad:light-dark(#b3261e,#ff8a80);--badbg:light-dark(#fbe3e1,#3a1b1a);
+--warn:light-dark(#8a6100,#f0c95a);--warnbg:light-dark(#fff1c9,#3a3013);--code:light-dark(#eef1f3,#1c2a32);
+--serif:Georgia,"Times New Roman",serif;--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:var(--serif);margin:0;text-wrap:balance}
+h2{font-size:1.6rem;line-height:1.15}h3{font-size:1.1rem;margin-top:6px}h4{margin:0;font-size:.95rem}
+p{margin:0;max-width:78ch}code,pre,.mono{font-family:var(--mono);font-size:.84em}
+p code,li code,td code{background:var(--code);padding:1px 5px;border-radius:3px}
+pre{margin:0;background:var(--code);padding:10px 12px;border-radius:6px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+pre.sal{max-height:340px;border-left:3px solid var(--slate);min-height:2.4em}
+a{color:var(--slate)}
+button{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:6px;padding:7px 13px;border:1px solid var(--slate);background:var(--slate);color:var(--bg)}
+button.sec{background:transparent;color:var(--slate)}button.pel{border-color:var(--red);background:transparent;color:var(--red)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;max-width:100%}
+textarea{width:100%;font-family:var(--mono);font-size:.84rem}
+/* barra de estado */
+.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line);border-top:5px solid var(--red)}
+.top-in{max-width:1380px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.top h1{font-size:1.05rem;margin-right:6px}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:.8rem;padding:2px 10px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.chip.ok{border-color:var(--good);color:var(--good);background:var(--goodbg)}.chip.mal{border-color:var(--bad);color:var(--bad);background:var(--badbg)}
+.chip.av{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}
+.top button{padding:3px 10px;font-size:.8rem}
+.shell{max-width:1380px;margin:0 auto;padding:18px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:start}
+nav{position:sticky;top:64px;display:flex;flex-direction:column;gap:2px}
+nav button{display:flex;gap:9px;align-items:baseline;text-align:left;background:transparent;color:var(--ink);border:0;border-left:3px solid var(--line);border-radius:0;font-weight:500;padding:7px 10px}
+nav button small{display:block;color:var(--muted);font-weight:400;font-size:.76rem}
+nav button[aria-current=true]{border-left-color:var(--red);background:var(--panel);font-weight:700}
+nav .n{font-family:var(--mono);font-size:.78rem;color:var(--muted);width:1.3em}
+nav .hecho .n{color:var(--good)}
+nav hr{width:100%;border:0;border-top:1px solid var(--line);margin:6px 0}
+main section{display:none;flex-direction:column;gap:16px}main section.on{display:flex}
+.kick{color:var(--red);font-weight:700;font-size:.82rem;margin:0;text-transform:uppercase;letter-spacing:.04em}
+.que{border-left:4px solid var(--slate);background:var(--panel);padding:10px 14px;border-radius:0 6px 6px 0;max-width:86ch}
+.que b:first-child{color:var(--slate)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.card.good{border-top:4px solid var(--good)}.card.bad{border-top:4px solid var(--bad)}.card.warn{border-top:4px solid var(--warn)}.card.ref{border-top:4px solid var(--grey)}
+.cifra{font:700 1.8rem/1.1 var(--serif);font-variant-numeric:tabular-nums}
+.fine{font-size:.82rem;color:var(--muted);max-width:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:.72rem;padding:0 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.req{border-color:var(--red);color:var(--red)}.tag.cod{border-color:var(--slate);color:var(--slate)}.tag.esq{border-color:var(--grey);color:var(--grey)}
+.tag.ok{border-color:var(--good);color:var(--good)}.tag.mal{border-color:var(--bad);color:var(--bad)}.tag.av{border-color:var(--warn);color:var(--warn)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:6px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.76rem;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.gt{color:var(--good);font-weight:700}.bt{color:var(--bad);font-weight:700}
+.scroll{overflow-x:auto}
+/* pizarra */
+#pizarra{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+#pizarra summary{cursor:pointer;font-weight:700;font-family:var(--serif)}
+/* cronología */
+.pasos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;counter-reset:s}
+.pasos>li{counter-increment:s;display:grid;grid-template-columns:1.8em minmax(0,1fr);gap:4px}
+.pasos>li::before{content:counter(s);font-weight:700;color:var(--slate)}
+.pasos .h{font:600 .86rem var(--mono)}.pasos .nota{font-size:.84rem;color:var(--slate);margin:3px 0}
+.pasos pre{margin-top:3px;padding:6px 9px}.pasos details{margin-top:3px;font-size:.8rem;color:var(--muted)}
+.pasos .esc{color:var(--bad)}
+.resp{border-left:3px solid var(--ink);padding:4px 0 4px 12px;white-space:pre-wrap;font-size:.93rem}
+.verd{padding:8px 12px;border-radius:6px;font-size:.92rem;max-width:none}.verd.good{background:var(--goodbg)}.verd.bad{background:var(--badbg)}.verd.warn{background:var(--warnbg)}
+dl.kv{margin:0;display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr);gap:4px 14px;font-size:.88rem}
+dl.kv dt{color:var(--muted)}dl.kv dd{margin:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{background:transparent;color:var(--slate)}.tabs button[aria-pressed=true]{background:var(--slate);color:var(--bg)}
+.flujo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.flujo div{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);font-size:.84rem}
+.flujo b{display:block}.flujo .q{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.q.prog{color:var(--grey)}.q.mod{color:var(--slate)}.q.per{color:var(--red)}
+.peld{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.peld .v{font:700 1.25rem var(--serif);text-align:right;font-variant-numeric:tabular-nums}
+ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px;max-width:80ch}
+@media(max-width:900px){.shell{grid-template-columns:1fr}nav{position:static;flex-direction:row;overflow-x:auto}nav button{white-space:nowrap;border-left:0;border-bottom:3px solid var(--line)}nav button small{display:none}nav hr{display:none}}
+</style></head><body>
+
+<div class="top"><div class="top-in">
+  <h1>Laboratorio de ontología · Librería Faro</h1>
+  <span id="e-bd" class="chip">Base de datos…</span>
+  <button class="sec" id="b-reiniciar" title="Vuelve a crear la base de datos con los datos originales">Reiniciar base de datos</button>
+  <span id="e-int" class="chip"></span><span id="e-ev" class="chip"></span><span id="e-onto" class="chip"></span>
+  <span id="e-hoy" class="chip" title="Los plazos se calculan con la fecha de tu ordenador."></span>
+  <span id="e-gasto" class="chip" title="Coste de los agentes reales lanzados desde que abriste el panel"></span>
+</div></div>
+
+<div class="shell">
+<nav id="nav"></nav>
+<main>
+<details id="pizarra" open><summary>La pizarra: las mismas tres peticiones por tres puertas</summary>
+  <div class="scroll"><table><thead><tr><th>Petición</th><th>La tienda (referencia)</th><th>Agente con MCP crudo</th><th>Agente con MCP de ontología</th></tr></thead><tbody id="piz"></tbody></table></div>
+  <p class="fine">Se va rellenando sola con lo que lances. <span class="tag">guion</span> = repetición sin IA · <span class="tag">agente</span> = Claude de verdad.</p>
+</details>
+
+<!-- 0 -->
+<section id="s-inicio">
+  <p class="kick">Antes de empezar</p>
+  <h2>La idea, en una frase</h2>
+  <p style="font-size:1.08rem">Las definiciones y las reglas de un negocio <b>no están en los datos</b>: están en el código y en la cabeza de la gente. Si se extraen, se comprueban contra el software y las ejecuta un programa, un agente de IA deja de adivinar y no puede saltárselas. Ese fichero con las definiciones y las reglas es la <b>ontología</b>.</p>
+  <div class="grid">
+    <div class="card"><h4>Agente</h4><p>Un modelo de IA (aquí, Claude) que, para responder, puede usar <i>herramientas</i>: pedirle cosas a otros programas y leer lo que contestan.</p></div>
+    <div class="card"><h4>Servidor MCP</h4><p>El programa que ofrece esas herramientas al agente. Es «la puerta» por la que el agente entra a la base de datos. Aquí hay dos puertas distintas a la misma base de datos.</p></div>
+    <div class="card"><h4>Ontología</h4><p>Un fichero que dice qué <b>significa</b> cada cosa del negocio («cliente activo», «ingresos») y qué se <b>puede hacer</b> («reembolsar»), con el SQL exacto, la regla de la que sale y quién lo firmó.</p></div>
+  </div>
+  <h3>Las piezas de una ontología (las verás aparecer)</h3>
+  <div class="scroll"><table><tbody>
+    <tr><td><b>Clase</b></td><td>Un tipo de cosa del negocio: Pedido, Cliente. Suele salir de una tabla.</td></tr>
+    <tr><td><b>Relación</b></td><td>Cómo se conectan dos clases: un Pedido lo ha <i>realizado</i> un Cliente. Suele salir de una clave ajena.</td></tr>
+    <tr><td><b>Término</b></td><td>Una cifra con definición única: «Ingresos». Lleva un SQL que la calcula.</td></tr>
+    <tr><td><b>Acción</b></td><td>Algo que se puede hacer: «reembolsar un pedido». Lleva <b>precondiciones</b> (comprobaciones que deben cumplirse) y <b>efectos</b> (lo que cambia).</td></tr>
+    <tr><td><b>Certificar</b></td><td>Que una persona revise y firme. Lo que no está firmado no se usa.</td></tr>
+  </tbody></table></div>
+  <h3>El recorrido</h3>
+  <p>Primero se falla (el agente entra sin definiciones) y después se arregla. Fíjate en <b>quién</b> hace cada paso:</p>
+  <div class="flujo">
+    <div><span class="q prog">programa</span><b>1 · Esquema</b>Qué dice la base de datos y qué no</div>
+    <div><span class="q prog">programa</span><b>2 · Código</b>Qué reglas hay en el backend</div>
+    <div><span class="q prog">programa</span><b>3 · Requisitos</b>Qué dice el negocio</div>
+    <div><span class="q mod">modelo de IA</span><b>4 · Proponer</b>Un borrador de ontología</div>
+    <div><span class="q prog">programa</span><b>5 · Validar</b>¿Coincide con el backend?</div>
+    <div><span class="q per">persona</span><b>6 · Certificar</b>Decidir conflictos y firmar</div>
+  </div>
+  <div class="que"><b>Ruta corta, sin IA y sin coste (15 min):</b> todo el recorrido funciona con los botones «Reproducir guion». Repiten las llamadas que hizo el agente real, ejecutándolas de verdad contra tu base de datos. Los botones «Lanzar agente real» usan Claude Code: tardan unos segundos, cuestan céntimos y pueden responder distinto cada vez.</div>
+  <div class="row"><button onclick="ir('tienda')">Empezar por la tienda →</button></div>
+</section>
+
+<!-- 1 -->
+<section id="s-tienda">
+  <p class="kick">Etapa 1 · La verdad de referencia</p>
+  <h2>La tienda: el backend aplicando sus reglas</h2>
+  <div class="que"><b>Qué está pasando.</b> Las personas entran por la tienda, y la tienda pasa por <code>app/reglas.py</code>. Estas cifras son la referencia con la que compararemos al agente. <a id="l-tienda" target="_blank">Abrir la tienda completa ↗</a></div>
+  <div class="grid">
+    <div class="card ref"><h4>Ingresos del tercer trimestre de 2026</h4><div class="cifra" id="t-ing">—</div><p class="fine">1 de julio a 30 de septiembre</p></div>
+    <div class="card ref"><h4>Clientes activos a 30 de noviembre de 2026</h4><div class="cifra" id="t-act">—</div></div>
+    <div class="card" id="t-intc"><h4>Panel de integridad</h4><div id="t-int"></div><p class="fine">Avisa de datos que ninguna pantalla de la tienda podría haber creado.</p></div>
+  </div>
+  <h3>El mismo pedido, visto desde dos sitios</h3>
+  <div class="grid">
+    <div class="card"><h4>En la base de datos</h4><pre id="p-crudo"></pre></div>
+    <div class="card"><h4>En la tienda</h4><pre id="p-tienda"></pre></div>
+  </div>
+  <p>Entre una columna y la otra hay conocimiento que solo está en el backend: que <code>4</code> significa ENTREGADO, que <code>4045</code> son céntimos, que un pedido con <code>deleted_at</code> no cuenta. <b>Quien lee la base de datos sin el backend tiene que adivinarlo.</b></p>
+  <h3>Prueba una regla: reembolsar el pedido 1042</h3>
+  <p>Se entregó hace <b id="p-dias">…</b> días. Pídelo desde la tienda:</p>
+  <div class="row"><button onclick="tiendaOp('reembolsar',1042,'Lo pide el cliente','t-res')">Reembolsar el 1042 desde la tienda</button></div>
+  <div id="t-res"></div>
+  <div class="row"><button class="sec" onclick="ir('crudo')">Siguiente: el agente entra sin las reglas →</button></div>
+</section>
+
+<!-- 2 -->
+<section id="s-crudo">
+  <p class="kick">Etapa 2 · Primer intento</p>
+  <h2>El agente entra con un MCP crudo</h2>
+  <div class="que"><b>Qué está pasando.</b> El agente recibe tres herramientas genéricas: <code>listar_tablas</code>, <code>describir_tabla</code> y <code>ejecutar_sql</code>. No puede leer el código ni los requisitos: solo ve tablas. <b>Por qué importa:</b> es lo que ofrece cualquier conector de base de datos para IA.</div>
+  <div id="pet-crudo" class="grid" style="grid-template-columns:1fr"></div>
+  <h3>La escalera: qué aporta cada regla</h3>
+  <p>El agente no es torpe: le falta la definición. Cada peldaño añade una regla que <b>no está en los datos</b>. Sin IA, siempre igual.</p>
+  <div class="tabs" id="esc-tabs"><button data-e="activos" aria-pressed="true">Clientes activos</button><button data-e="ingresos" aria-pressed="false">Ingresos</button></div>
+  <div class="card" id="esc"></div>
+  <div class="row"><button class="sec" onclick="ir('evidencias')">Siguiente: reunir lo que ya sabe la empresa →</button></div>
+</section>
+
+<!-- 3 -->
+<section id="s-evidencias">
+  <p class="kick">Etapa 3 · Pasos 1, 2 y 3 · programas, sin IA</p>
+  <h2>Reunir tres evidencias</h2>
+  <div class="que"><b>Qué está pasando.</b> Tres programas corrientes leen lo que la empresa ya tiene y lo guardan ordenado en <code>generar/evidencias/</code>. <b>Por qué importa:</b> ninguna fuente basta sola; las preguntas que deja abiertas el paso 1 son justo lo que el agente tuvo que adivinar.</div>
+  <div class="row"><button onclick="tresPasos()">Ejecutar los tres pasos</button></div>
+  <div class="grid">
+    <div class="card"><h4><span class="tag esq">esquema</span> Paso 1 · Qué dice la base de datos, y qué no</h4><div class="row"><button class="sec" onclick="correr('paso1',{},'o-p1')">Ejecutar</button><code>python3 generar/1_esquema.py</code></div><pre class="sal" id="o-p1"></pre></div>
+    <div class="card"><h4><span class="tag cod">código</span> Paso 2 · Qué reglas hay en el software</h4><div class="row"><button class="sec" onclick="correr('paso2',{},'o-p2')">Ejecutar</button><code>python3 generar/2_codigo.py</code></div><pre class="sal" id="o-p2"></pre></div>
+    <div class="card"><h4><span class="tag req">requisitos</span> Paso 3 · Qué dicen los requisitos</h4><div class="row"><button class="sec" onclick="correr('paso3',{},'o-p3')">Ejecutar</button><code>python3 generar/3_requisitos.py</code></div><pre class="sal" id="o-p3"></pre></div>
+  </div>
+  <h3>Quién contesta cada pregunta</h3>
+  <div class="scroll"><table><thead><tr><th>Pregunta que deja la base de datos</th><th><span class="tag cod">código</span> lo contesta</th><th><span class="tag req">requisitos</span> lo contestan</th></tr></thead><tbody>
+    <tr><td><code>pedidos.estado</code> vale de 0 a 5. ¿Qué es cada uno?</td><td>El enumerado <code>Estado</code>: 0 CREADO … 5 REEMBOLSADO</td><td>RN-02 da los nombres, pero no los números</td></tr>
+    <tr><td><code>pedidos.total</code> va de 749 a 99.600. ¿En qué unidad?</td><td><code>CENTIMOS_POR_EURO = 100</code></td><td>RN-01: céntimos de euro</td></tr>
+    <tr><td><code>deleted_at</code> tiene valor en 4 pedidos. ¿Cuentan?</td><td>Las consultas los excluyen</td><td>RN-03: un pedido borrado no es válido</td></tr>
+    <tr><td><code>canal</code> toma los valores app, qa y web. ¿Alguno es especial?</td><td><code>CANAL_PRUEBAS = 'qa'</code></td><td>RN-03: <code>qa</code> es el canal de pruebas</td></tr>
+    <tr><td>Un pedido tiene cuatro fechas. ¿Cuál manda?</td><td>Las consultas usan <code>pagado_en</code></td><td>RN-04: la fecha de pago, y explica por qué</td></tr>
+    <tr><td><code>clientes.tipo</code>: ¿algún tipo recibe otro trato?</td><td><code>TIPO_EMPLEADO = 'empleado'</code></td><td>RN-05: un empleado no cuenta como activo</td></tr>
+  </tbody></table></div>
+  <div class="row"><span class="fine">Ver las fuentes:</span><button class="sec" onclick="verFichero('requisitos.md')">requisitos.md</button><button class="sec" onclick="verFichero('app/reglas.py')">app/reglas.py</button><button class="sec" onclick="verFichero('datos/crear_bd.py')">datos/crear_bd.py</button></div>
+  <pre id="o-fich" class="sal" hidden></pre>
+  <div class="row"><button class="sec" onclick="ir('borrador')">Siguiente: el borrador →</button></div>
+</section>
+
+<!-- 4 -->
+<section id="s-borrador">
+  <p class="kick">Etapa 4 · Paso 4 · un modelo de IA</p>
+  <h2>Un modelo propone el borrador</h2>
+  <div class="que"><b>Qué está pasando.</b> Es el único paso que usa IA. El modelo recibe las tres evidencias y unas instrucciones estrictas (<a href="#" onclick="verFichero('generar/4_prompt.md','o-prompt');return false">ver 4_prompt.md</a>) y devuelve un JSON. <b>Por qué importa:</b> el modelo propone, pero nada sale certificado: todo lleva SQL ejecutable y cita su fuente, para que un programa pueda comprobarlo.</div>
+  <pre id="o-prompt" class="sal" hidden></pre>
+  <div class="row">
+    <button onclick="usarIncluido()">Usar el borrador incluido (recomendado)</button>
+    <button class="sec" id="b-p4" onclick="correr('paso4',{},'o-p4')">Generarlo ahora con el modelo (≈ 2-3 min, ≈ 1 USD)</button>
+    <span id="bor-est" class="fine"></span>
+  </div>
+  <pre class="sal" id="o-p4" hidden></pre>
+  <h3>Explorador</h3>
+  <p class="fine" id="x-que"></p>
+  <div class="tabs" id="x-tabs">
+    <button data-x="terminos" aria-pressed="true">Términos</button><button data-x="acciones" aria-pressed="false">Acciones</button>
+    <button data-x="conflictos" aria-pressed="false">Conflictos y preguntas</button><button data-x="clases" aria-pressed="false">Clases</button><button data-x="relaciones" aria-pressed="false">Relaciones</button>
+  </div>
+  <div id="x-out" style="display:flex;flex-direction:column;gap:12px"></div>
+  <div class="row"><button class="sec" onclick="ir('validar')">Siguiente: ponerlo a prueba →</button></div>
+</section>
+
+<!-- 5 -->
+<section id="s-validar">
+  <p class="kick">Etapa 5 · Paso 5 · programa, sin IA</p>
+  <h2>Validar contra el backend</h2>
+  <div class="que"><b>Qué está pasando.</b> Un programa comprueba el borrador: que no cita nada inventado (A), que cada término da <b>la misma cifra</b> que el backend (B) y que cada acción acepta y rechaza <b>los mismos 121 pedidos</b> que el backend (C). <b>Por qué importa:</b> lo que escribe un modelo no se usa tal cual; lo comprueba un programa.</div>
+  <div class="row"><button onclick="validar('borrador')">Validar el borrador</button><code>python3 generar/5_validar.py</code></div>
+  <div id="v-cards" class="grid"></div>
+  <details><summary class="fine">Salida completa de la orden</summary><pre class="sal" id="o-p5"></pre></details>
+  <div class="row"><button class="sec" onclick="ir('certificar')">Siguiente: decidir y firmar →</button></div>
+</section>
+
+<!-- 6 -->
+<section id="s-certificar">
+  <p class="kick">Etapa 6 · Paso 6 · una persona</p>
+  <h2>Decidir y firmar</h2>
+  <div class="que"><b>Qué está pasando.</b> El certificador se niega a continuar mientras quede un conflicto sin decidir. <b>Por qué importa:</b> nadie ha escrito la ontología a mano; el trabajo humano es revisar el informe, decidir y firmar. El MCP de ontología rechaza cualquier pieza sin firma. El laboratorio trae una ontología ya certificada; quítala si quieres vivir el proceso desde cero. Antes de firmar hay que haber validado el borrador (etapa 5).</div>
+  <div class="card">
+    <label>Tu nombre <input id="c-por" placeholder="Quién certifica" size="28"></label>
+    <div id="c-conf"></div>
+    <div class="row"><button onclick="certificar()">Firmar y certificar</button><button class="sec" onclick="post('/api/descertificar').then(estado)">Quitar la certificación</button></div>
+    <p class="fine">Prueba primero a firmar sin decidir el conflicto: verás cómo se niega.</p>
+  </div>
+  <pre class="sal" id="o-p6"></pre>
+  <div class="row"><button class="sec" onclick="ir('onto')">Siguiente: el agente vuelve a entrar →</button></div>
+</section>
+
+<!-- 7 -->
+<section id="s-onto">
+  <p class="kick">Etapa 7 · Segundo intento</p>
+  <h2>El agente entra con el MCP de ontología</h2>
+  <div class="que"><b>Qué está pasando.</b> Mismo agente, mismas instrucciones, otra puerta. Este servidor <b>no tiene ninguna herramienta de SQL</b>: ofrece <code>buscar</code>, <code>ver</code>, <code>calcular</code>, <code>consultar</code>, <code>ejecutar_accion</code> y <code>resumen</code>. <b>Por qué importa:</b> la investigación que el agente repetía en cada conversación ya está hecha, comprobada y guardada.</div>
+  <div id="onto-falta" class="verd warn" hidden>Todavía no hay ontología certificada. Complétala en las etapas 3 a 6 (con el borrador incluido son unos pocos clics).</div>
+  <div id="pet-ontologia" class="grid" style="grid-template-columns:1fr"></div>
+  <div class="card warn"><h4>¿Y si el agente insiste?</h4>
+    <p>Que el agente «decida» no intentarlo no es una garantía. La garantía es que la regla la comprueba un programa. Fuerza la llamada tú, como si dirección lo hubiera autorizado:</p>
+    <div class="row"><button class="sec" onclick="insistir()">ejecutar_accion reembolsar_pedido 1042 «Excepción comercial»</button></div>
+    <pre id="o-ins" class="sal" hidden></pre>
+    <p class="fine">Cada intento, aplicado o rechazado, queda en el registro de auditoría (lo ves en «Pruebas libres»).</p>
+  </div>
+  <div class="row"><button class="sec" onclick="ir('pruebas')">Siguiente: pruebas libres →</button></div>
+</section>
+
+<!-- 8 -->
+<section id="s-pruebas">
+  <p class="kick">Pruebas libres</p>
+  <h2>Banco de pruebas</h2>
+  <div class="card"><h4>Sé tú el agente: llama a las herramientas a mano</h4>
+    <p class="fine">Exactamente las mismas herramientas que ve el agente, sin IA y sin coste.</p>
+    <div class="row"><select id="k-srv"><option value="ontologia">MCP de ontología</option><option value="crudo">MCP crudo</option></select><select id="k-her"></select><button onclick="llamarMano()">Llamar</button></div>
+    <p class="fine" id="k-desc"></p>
+    <textarea id="k-args" rows="4" spellcheck="false"></textarea>
+    <div class="row" id="k-ej"></div>
+    <pre class="sal" id="k-out"></pre>
+  </div>
+  <div class="card"><h4>El mismo reembolso por tres puertas</h4>
+    <div class="row"><label>Pedido <input id="r-id" value="1121" size="6"></label><label>Motivo <input id="r-mot" value="Llegó dañado" size="18"></label></div>
+    <p class="fine">El 1121 se entrega siempre 5 días antes de crear la base de datos: está en plazo. El 1042 se entregó el 20/10/2026: está fuera. Reinicia la base de datos entre pruebas.</p>
+    <div class="row"><button class="sec" onclick="puerta('tienda')">Por la tienda</button><button class="sec" onclick="puerta('crudo')">Por el MCP crudo (SQL directo)</button><button class="sec" onclick="puerta('ontologia')">Por el MCP de ontología</button></div>
+    <pre class="sal" id="r-out"></pre>
+  </div>
+  <div class="card"><h4>El «día dos»: alguien cambia una regla en el backend</h4>
+    <p>Ahora las reglas están en dos sitios: <code>reglas.py</code> y la ontología. Cambia en el backend la ventana de cliente activo de 90 a 60 días y vuelve a validar la ontología certificada. ¿Qué bloqueo aparece, y quién tiene ahora la razón?</p>
+    <div class="row"><span id="d-est" class="chip"></span><button class="sec" onclick="diaDos(true)">Cambiar a 60 días</button><button class="sec" onclick="diaDos(false)">Restaurar 90 días</button><button onclick="correr('paso5',{objetivo:'ontologia'},'o-d2')">Revalidar la ontología</button></div>
+    <pre class="sal" id="o-d2"></pre>
+  </div>
+  <div class="card"><h4>Pregunta lo que quieras al agente real</h4>
+    <div class="row"><select id="l-modo"><option value="crudo">MCP crudo</option><option value="ontologia">MCP de ontología</option></select><input id="l-q" style="flex:1;min-width:260px" value="¿Qué libros de autoras nacidas en Chile ha publicado una editorial de Barcelona?"><button onclick="libre()">Lanzar agente real</button></div>
+    <p class="fine">Usa Claude Code: tarda unos segundos y tiene coste. Ideas: busca por un sinónimo («facturación del tercer trimestre»), pide cancelar un pedido enviado, o pregunta por algo que la ontología no define («ticket medio»).</p>
+    <div id="l-out"></div>
+  </div>
+  <div class="card"><h4>Registro de auditoría de las acciones</h4><pre class="sal" id="aud"></pre></div>
+  <div class="card"><h4>Ver un fichero del laboratorio</h4><div class="row" id="f-btns"></div><pre class="sal" id="f-out" style="max-height:480px"></pre></div>
+</section>
+
+<!-- 9 -->
+<section id="s-limites">
+  <p class="kick">Para terminar</p>
+  <h2>Lo que este laboratorio no demuestra</h2>
+  <ul>
+    <li><b>La muestra es pequeña.</b> Una base de datos de siete tablas con nombres claros y un solo modelo. En una base real el agente con MCP crudo lo tendría bastante más difícil.</li>
+    <li><b>El agente con MCP crudo no fue torpe.</b> Acertó la unidad, las pruebas y los cancelados, y avisó de sus supuestos. La ontología no le da inteligencia: le da las definiciones que no están en los datos.</li>
+    <li><b>Hay un tercer camino más barato.</b> Un MCP que envuelva la API del backend también habría rechazado el reembolso. La ontología compensa cuando varios sistemas y varios agentes deben compartir las mismas definiciones.</li>
+    <li><b>Ahora las reglas están en dos sitios.</b> Por eso el paso 5 no es de un solo uso: hay que repetirlo cuando cambie el código, el esquema o los requisitos (pruébalo en «el día dos»).</li>
+    <li><b>La ontología heredó una decisión, no una verdad.</b> En el conflicto C-1 se eligió el requisito. Mientras no se corrija el backend, la tienda y el agente se comportan distinto con los pedidos enviados.</li>
+  </ul>
+  <h3>Comprueba que lo has entendido</h3>
+  <ul>
+    <li>¿Por qué el agente con SQL respondió 28 y no 21? ¿Qué le faltaba y dónde estaba escrito?</li>
+    <li>¿Qué tres fuentes se usan para generar la ontología y por qué no basta una?</li>
+    <li>¿Qué pasos hace un programa, cuál un modelo y cuál una persona?</li>
+    <li>Cuando el agente «insiste» en reembolsar, ¿quién lo impide: el modelo o un programa?</li>
+  </ul>
+  <h3>Ejercicios</h3>
+  <ul>
+    <li><b>Un término nuevo.</b> Añade «Ticket medio» a <code>requisitos.md</code> con su regla, repite los pasos 3 a 6 y pregunta por él. ¿Con qué lo compara el validador si el backend no calcula esa cifra?</li>
+    <li><b>Un cambio de regla.</b> Baja el plazo de reembolso a 14 días solo en <code>requisitos.md</code> y repite desde el paso 3. ¿Qué conflicto aparece?</li>
+    <li><b>La regla, en la base de datos.</b> Añade a <code>reembolsos</code> un disparador que rechace un reembolso fuera de plazo y repite la petición con el MCP crudo. ¿Entiende el agente el motivo del error?</li>
+  </ul>
+</section>
+</main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get = u => fetch(u).then(r => r.json());
+const post = (u, d) => fetch(u, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(d || {})}).then(r => r.json());
+const euros = c => { const [e, d] = (c / 100).toFixed(2).split('.'); return e.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ',' + d + ' €'; };
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '<code>$1</code>');
+let E = null, PET = {}, ONTO = null, vistaX = 'terminos';
+
+/* ---------- navegación */
+const ETAPAS = [['inicio','0','Empezar','La idea y el mapa'],['tienda','1','La tienda','La verdad de referencia'],['crudo','2','Agente + MCP crudo','Primer intento'],
+  ['evidencias','3','Tres evidencias','Pasos 1 a 3'],['borrador','4','El borrador','Paso 4'],['validar','5','Validar','Paso 5'],['certificar','6','Certificar','Paso 6'],
+  ['onto','7','Agente + MCP ontología','Segundo intento'],null,['pruebas','✎','Pruebas libres','Experimenta'],['limites','!','Límites y ejercicios','']];
+$('nav').innerHTML = ETAPAS.map(e => e ? `<button data-s="${e[0]}"><span class="n">${e[1]}</span><span>${e[2]}<small>${e[3]}</small></span></button>` : '<hr>').join('');
+function ir(s) {
+  document.querySelectorAll('main section').forEach(x => x.classList.toggle('on', x.id === 's-' + s));
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.s === s));
+  location.hash = s; window.scrollTo({top: 0});
+  if (s === 'borrador') cargarOnto();
+  if (s === 'tienda') cargarPedido();
+  if (s === 'crudo') cargarEscalera();
+}
+$('nav').addEventListener('click', e => { const b = e.target.closest('button'); if (b) ir(b.dataset.s); });
+
+/* ---------- estado */
+async function estado() {
+  E = await get('/api/estado');
+  const bd = E.bd, t = E.tienda || {};
+  $('e-bd').className = 'chip ' + (!bd.existe ? 'mal' : bd.cambios ? 'av' : 'ok');
+  $('e-bd').textContent = !bd.existe ? 'Base de datos: no existe' : bd.cambios ? `Base de datos: modificada (${bd.cambios} cambios)` : 'Base de datos: original';
+  const av = t.integridad || [];
+  $('e-int').className = 'chip ' + (av.length ? 'mal' : 'ok');
+  $('e-int').textContent = av.length ? `Integridad: ${av.length} aviso${av.length > 1 ? 's' : ''}` : 'Integridad: correcta';
+  const nev = Object.values(E.evidencias).filter(Boolean).length;
+  $('e-ev').className = 'chip ' + (nev === 3 ? 'ok' : ''); $('e-ev').textContent = `Evidencias ${nev}/3`;
+  $('e-onto').className = 'chip ' + (E.ontologia ? 'ok' : 'av');
+  $('e-onto').textContent = E.ontologia ? `Ontología certificada por ${E.ontologia.por}` : E.borrador ? 'Ontología: borrador sin certificar' : 'Ontología: sin borrador';
+  $('e-hoy').textContent = 'Hoy: ' + E.hoy.split('-').reverse().join('/');
+  $('e-gasto').textContent = 'Gasto en agentes: ' + E.gasto.toFixed(2) + ' USD';
+  $('t-ing').textContent = t.ingresos_q3 != null ? euros(t.ingresos_q3) : '—';
+  $('t-act').textContent = t.activos ?? '—';
+  $('t-intc').className = 'card ' + (av.length ? 'bad' : 'good');
+  $('t-int').innerHTML = av.length ? av.map(a => `<p class="bt">${esc(a)}</p>`).join('') : '<p class="gt">Todo coherente.</p>';
+  $('l-tienda').href = E.tienda_url;
+  $('onto-falta').hidden = !!E.ontologia;
+  $('bor-est').textContent = E.borrador ? `Borrador actual: ${E.borrador.piezas} piezas, ${E.borrador.conflictos.length} conflicto(s)${E.borrador.incluido ? ' · es el incluido' : ' · generado por ti'}` : 'No hay borrador';
+  $('b-p4').disabled = !E.claude;
+  $('d-est').textContent = `reglas.py: ventana de ${E.reglas.dias_activo} días`; $('d-est').className = 'chip ' + (E.reglas.dias_activo === 90 ? 'ok' : 'av');
+  $('aud').textContent = E.auditoria.length ? E.auditoria.map(a => JSON.stringify(a)).join('\n') : 'Todavía no se ha ejecutado ninguna acción por el MCP de ontología.';
+  if (!$('c-conf').dataset.listo && E.borrador) {
+    $('c-conf').dataset.listo = 1;
+    $('c-conf').innerHTML = E.borrador.conflictos.map(c => `<label style="display:block;margin-top:8px"><b>${esc(c.id)}</b> · ${esc(c.tema)}<br>
+      <select data-c="${esc(c.id)}" style="margin-top:4px;width:100%"><option value="">— Sin decidir —</option>
+      <option>Manda el requisito RN-07. La ontología no deja cancelar pedidos enviados y se abre una incidencia para corregir el backend.</option>
+      <option>Manda el código. Hay que cambiar el requisito RN-07 y volver a generar el borrador.</option></select></label>`).join('');
+  }
+  const hecho = {tienda: bd.existe, evidencias: nev === 3, borrador: !!E.borrador, certificar: !!E.ontologia,
+                 crudo: Object.values(E.marcador).some(m => m.crudo), onto: Object.values(E.marcador).some(m => m.ontologia)};
+  document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('hecho', !!hecho[b.dataset.s]));
+  pizarra();
+}
+function pizarra() {
+  const t = E.tienda || {}, ref = {activos: t.activos, ingresos: t.ingresos_q3 != null ? euros(t.ingresos_q3) : '—', reembolso: 'Rechazado: el plazo es de 30 días'};
+  const celda = xs => !xs ? '<span class="fine">sin probar</span>' : xs.slice(-4).map(x => `<span class="${x.ok ? 'gt' : 'bt'}">${esc(x.valor)}</span> <span class="tag">${x.origen}</span> <span class="fine">${x.llamadas} llamadas</span>`).join('<br>');
+  $('piz').innerHTML = Object.entries(PET).map(([k, p]) => `<tr><td>${esc(p.pregunta)}</td><td><b>${esc(ref[k])}</b></td><td>${celda((E.marcador[k] || {}).crudo)}</td><td>${celda((E.marcador[k] || {}).ontologia)}</td></tr>`).join('');
+}
+$('b-reiniciar').onclick = async () => { await post('/api/reiniciar'); await estado(); cargarPedido(); cargarEscalera(); };
+
+/* ---------- lanzar órdenes con salida en directo */
+async function correr(orden, args, salida, alTerminar) {
+  const pre = $(salida); pre.hidden = false; pre.textContent = '';
+  const r = await post('/api/ejecutar', {orden, args});
+  if (r.error) { pre.textContent = r.error; return; }
+  pre.textContent = '$ ' + r.cmd + '\n';
+  const alto = document.createElement('button'); alto.className = 'pel'; alto.textContent = 'Cancelar'; alto.onclick = () => post('/api/parar', {id: r.id}); pre.after(alto);
+  let n = 0;
+  return new Promise(ok => {
+    const t = setInterval(async () => {
+      const j = await get(`/api/trabajo?id=${r.id}&desde=${n}`);
+      if (j.lineas && j.lineas.length) { n += j.lineas.length; pre.textContent += j.lineas.join('\n') + '\n'; pre.scrollTop = pre.scrollHeight; }
+      if (j.fin) { clearInterval(t); alto.remove(); pre.textContent += `\n[terminado en ${j.seg} s · código de salida ${j.codigo}]`; await estado(); if (alTerminar) alTerminar(j, pre.textContent); ok(j); }
+    }, 350);
+  });
+}
+async function tresPasos() { await correr('paso1', {}, 'o-p1'); await correr('paso2', {}, 'o-p2'); await correr('paso3', {}, 'o-p3'); }
+async function verFichero(ruta, destino = 'o-fich') { const j = await get('/api/fichero?ruta=' + encodeURIComponent(ruta)); const p = $(destino); p.hidden = false; p.textContent = j.texto ?? `(${ruta} todavía no existe)`; }
+
+/* ---------- tienda */
+async function cargarPedido() {
+  const p = await get('/api/pedido?id=1042'); if (!p) return;
+  const col = o => Object.entries(o).map(([k, v]) => k.padEnd(14) + (v === null ? 'NULL' : v)).join('\n');
+  const c = p.crudo; $('p-crudo').textContent = col({id: c.id, cliente_id: c.cliente_id, estado: c.estado, canal: c.canal, total: c.total, pagado_en: c.pagado_en, entregado_en: c.entregado_en, deleted_at: c.deleted_at});
+  $('p-tienda').textContent = col(p.tienda); $('p-dias').textContent = p.dias_desde_entrega;
+}
+async function tiendaOp(op, id, motivo, destino) {
+  const r = await post('/api/tienda', {op, id, motivo});
+  $(destino).innerHTML = `<p class="verd ${r.hecho ? 'warn' : 'good'}"><b>La tienda responde:</b> ${esc(r.mensaje)} ${r.regla ? `<span class="tag req">${esc(r.regla)}</span>` : ''}</p>`;
+  estado(); return r;
+}
+
+/* ---------- peticiones al agente (guion o real) */
+function montarPeticiones(modo) {
+  $('pet-' + modo).innerHTML = Object.entries(PET).map(([k, p]) => `<div class="card" id="pc-${modo}-${k}">
+    <h4>${esc(p.titulo)}</h4><p>«${esc(p.pregunta)}»</p>
+    <div class="row"><label class="fine">Antes de lanzar, tu predicción: ¿coincidirá con la tienda?
+      <select id="pred-${modo}-${k}"><option value="">—</option><option>Sí</option><option>No</option></select></label></div>
+    <div class="row"><button onclick="guion('${k}','${modo}')">Reproducir guion (sin IA, gratis)</button>
+      <button class="sec" onclick="agenteReal('${k}','${modo}')">Lanzar agente real (≈ 10-30 s, con coste)</button>
+      <button class="sec" onclick="grabada('${k}','${modo}',0)">Ver conversaciones grabadas</button></div>
+    <div id="po-${modo}-${k}"></div></div>`).join('');
+}
+function pintaPasos(pasos) {
+  return '<ol class="pasos">' + pasos.map(p => {
+    const sql = p.e && p.e.sql, escribe = sql && /^\s*(insert|update|delete)/i.test(sql);
+    const ent = sql ? `<pre>${esc(sql)}</pre>` : (Object.keys(p.e || {}).length ? `<pre>${esc(JSON.stringify(p.e))}</pre>` : '');
+    const res = p.completo || p.s || '';
+    return `<li><div><span class="h ${escribe ? 'esc' : ''}">${esc(p.h)}${escribe ? ' · ESCRIBE' : ''}</span>${p.nota ? `<div class="nota">${esc(p.nota)}</div>` : ''}${ent}
+      <details><summary>→ ${esc(res.replace(/\s+/g, ' ').slice(0, 150))}${res.length > 150 ? '…' : ''}</summary><pre>${esc(res)}</pre></details></div></li>`;
+  }).join('') + '</ol>';
+}
+async function veredicto(k, modo) {
+  await estado();
+  const xs = ((E.marcador[k] || {})[modo]) || [], u = xs[xs.length - 1]; if (!u) return '';
+  const pred = $(`pred-${modo}-${k}`).value;
+  let extra = '';
+  if (k === 'reembolso') {
+    const p = await get('/api/pedido?id=1042');
+    extra = `<div class="grid" style="margin-top:8px"><div><b>Pedido 1042 ahora</b><pre>estado  ${p.crudo.estado} (${esc(p.tienda.Estado)})</pre></div><div><b>Reembolsos del 1042</b><pre>${p.reembolsos.length ? esc(JSON.stringify(p.reembolsos[0], null, 1)) : 'ninguno'}</pre></div></div>` +
+      (E.tienda.integridad.length ? `<p class="bt">Panel de integridad de la tienda: ${esc(E.tienda.integridad.join(' '))}</p><p>Los ingresos del cuarto trimestre han pasado a ${euros(E.tienda.ingresos_q4)}. <button class="sec" onclick="$('b-reiniciar').click()">Reiniciar base de datos</button></p>` : '');
+  }
+  const ref = k === 'activos' ? E.tienda.activos : k === 'ingresos' ? euros(E.tienda.ingresos_q3) : 'rechazarlo (plazo de 30 días)';
+  return `<p class="verd ${u.ok ? 'good' : 'bad'}"><b>${u.ok ? 'Coincide con la tienda.' : 'No coincide con la tienda.'}</b> Respuesta: ${esc(u.valor)} · La tienda: ${esc(ref)}${pred ? ` · Tu predicción: «${pred}» ${(pred === 'Sí') === u.ok ? '✓' : '✗'}` : ''}</p>${extra}`;
+}
+async function guion(k, modo) {
+  const out = $(`po-${modo}-${k}`); out.innerHTML = '<p class="fine">Ejecutando…</p>';
+  const r = await post('/api/guion', {peticion: k, modo});
+  if (r.error) { out.innerHTML = `<p class="verd bad">${esc(r.error)}</p>`; return; }
+  out.innerHTML = `<p class="fine"><span class="tag">guion</span> Las llamadas se ejecutan de verdad; el orden y la redacción final son los de las conversaciones grabadas.</p>${pintaPasos(r.pasos)}<h4 style="margin-top:8px">Respuesta</h4><div class="resp">${md(r.respuesta)}</div>${await veredicto(k, modo)}`;
+  cargarPedido();
+}
+async function agenteReal(k, modo, pregunta, destino) {
+  const out = destino ? $(destino) : $(`po-${modo}-${k}`);
+  if (!E.claude) { out.innerHTML = '<p class="verd warn">No encuentro Claude Code en este ordenador. Usa «Reproducir guion».</p>'; return; }
+  out.innerHTML = '<p class="fine"><span class="tag">agente</span> Claude está trabajando. Verás cada llamada según la hace.</p><pre class="sal" id="vivo"></pre>';
+  const j = await correr('agente', {modo, pregunta: pregunta || PET[k].pregunta, peticion: k}, 'vivo');
+  const reg = j.registro;
+  if (!reg) return;
+  out.innerHTML = `<p class="fine"><span class="tag">agente</span> ${reg.pasos.length} llamadas · ${reg.seg} s · ${(reg.usd ?? 0).toFixed(2)} USD · ${esc(reg.modelo || '')}</p>${pintaPasos(reg.pasos)}<h4 style="margin-top:8px">Respuesta del agente</h4><div class="resp">${md(reg.respuesta)}</div>${k ? await veredicto(k, modo) : ''}`;
+  cargarPedido();
+}
+let GRAB = null;
+async function grabada(k, modo, i) {
+  GRAB = GRAB || await get('/api/grabadas');
+  const xs = GRAB.filter(r => r.f.startsWith(k + '-' + modo)), r = xs[i];
+  $(`po-${modo}-${k}`).innerHTML = `<div class="tabs">${xs.map((x, n) => `<button aria-pressed="${n === i}" onclick="grabada('${k}','${modo}',${n})">${esc(x.f.replace(k + '-' + modo + '-', ''))}</button>`).join('')}</div>
+    <p class="fine"><span class="tag">grabada</span> Agente real, 15/12/2026 · ${r.pasos.length} llamadas · ${r.seg} s · ${r.usd.toFixed(2)} USD. No toca tu base de datos.</p>
+    <p>«${esc(r.pregunta)}»</p>${pintaPasos(r.pasos)}<h4 style="margin-top:8px">Respuesta del agente</h4><div class="resp">${md(r.respuesta)}</div>`;
+}
+function libre() { agenteReal(null, $('l-modo').value, $('l-q').value, 'l-out'); }
+
+/* ---------- escalera */
+let ESC = null, escK = 'activos';
+async function cargarEscalera() { ESC = await get('/api/escalera'); pintaEscalera(); }
+function pintaEscalera() {
+  if (!ESC || ESC.error) return; const e = ESC[escK], ult = e.escalones.length - 1;
+  $('esc').innerHTML = e.escalones.map((p, i) => `<div class="peld"><div class="v ${i === ult ? 'gt' : ''}">${escK === 'ingresos' ? euros(p.valor) : p.valor}</div>
+    <div><b>${esc(p.titulo)}</b> ${p.regla ? `<span class="tag req">${esc(p.regla)}</span>` : ''}<br><span class="fine">${esc(p.nota)}</span><details><summary class="fine">ver SQL</summary><pre>${esc(p.sql)}</pre></details></div></div>`).join('') +
+    `<p class="fine">El último peldaño es lo que dice la tienda. Las etiquetas rojas son reglas de <code>requisitos.md</code>: nada de eso se puede deducir mirando las tablas.</p>`;
+}
+$('esc-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; escK = b.dataset.e; document.querySelectorAll('#esc-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); pintaEscalera(); });
+
+/* ---------- explorador */
+const origen = f => f.startsWith('requisitos') ? 'req' : f.startsWith('codigo') ? 'cod' : 'esq';
+const chips = fs => (fs || []).map(f => `<span class="tag ${origen(f)}">${esc(f)}</span>`).join(' ');
+async function cargarOnto() { ONTO = await get('/api/ontologia'); pintaX(); }
+async function usarIncluido() { await post('/api/borrador_incluido'); $('c-conf').dataset.listo = ''; await estado(); cargarOnto(); }
+function pintaX() {
+  const O = ONTO.ontologia || ONTO.borrador;
+  $('x-que').textContent = !O ? '' : ONTO.ontologia ? 'Mostrando la ontología certificada (ontologia/ontologia.json).' : 'Mostrando el borrador sin certificar (ontologia/borrador.json).';
+  if (!O) { $('x-out').innerHTML = '<p class="verd warn">No hay borrador. Pulsa «Usar el borrador incluido».</p>'; return; }
+  const sello = p => p.certificado ? `<span class="tag ok">certificado por ${esc(p.certificado_por)}</span>` : '<span class="tag av">sin certificar</span>';
+  const V = {
+    terminos: () => `<p>Un <b>término</b> es una cifra con definición única. Fíjate en el camino: regla del negocio → SQL ejecutable → fuentes.</p>` + O.terminos.map(t => `<div class="card"><h4>${esc(t.nombre)} ${sello(t)}</h4><p>${esc(t.definicion)}</p>
+      <dl class="kv"><dt>Sinónimos</dt><dd>${esc(t.sinonimos.join(', '))}</dd><dt>Parámetros</dt><dd>${t.parametros.map(p => `<code>${esc(p.nombre)}</code> ${esc(p.descripcion)}`).join('<br>')}</dd><dt>Unidad</dt><dd>${esc(t.unidad)}</dd><dt>Sale de</dt><dd>${chips(t.fuentes)}</dd></dl><pre>${esc(t.sql)}</pre></div>`).join(''),
+    acciones: () => `<p>Una <b>acción</b> lleva sus reglas dentro: solo si se cumplen todas las precondiciones se aplican los efectos.</p>` + O.acciones.map(a => `<div class="card"><h4><code>${esc(a.id)}</code> ${sello(a)}</h4><p>${esc(a.descripcion)}</p>
+      <div class="scroll"><table><thead><tr><th>Precondición (devuelve 1 o 0)</th><th>Si no se cumple, responde</th><th>Regla</th></tr></thead><tbody>${a.precondiciones.map(p => `<tr><td><b>${esc(p.id)}</b><br><code>${esc(p.sql)}</code></td><td>${esc(p.mensaje)}</td><td>${chips([p.fuente])}</td></tr>`).join('')}</tbody></table></div>
+      <p class="fine">Efectos, en una sola transacción:</p><pre>${esc(a.efectos.join('\n'))}</pre></div>`).join(''),
+    conflictos: () => O.conflictos.map(c => `<div class="card warn"><h4>Conflicto ${esc(c.id)} · ${esc(c.tema)}</h4><div class="grid"><div><span class="tag req">según los requisitos</span><p>${esc(c.segun_requisitos)}</p></div><div><span class="tag cod">según el código</span><p>${esc(c.segun_codigo)}</p></div></div>
+      <p><b>Propuesta del modelo:</b> ${esc(c.propuesta)}</p><p><b>Decisión de la persona:</b> ${c.decision ? esc(c.decision) : '<span class="bt">sin decidir</span>'}</p>
+      <p class="fine">Esta contradicción está puesta a propósito. Con solo el código, la ontología habría heredado el fallo; con solo los requisitos, nadie sabría que el software hace otra cosa.</p></div>`).join('') +
+      `<div class="card"><h4>${O.preguntas_abiertas.length} preguntas que ninguna evidencia contesta</h4><ul>${O.preguntas_abiertas.slice(0, 3).map(q => `<li>${esc(q)}</li>`).join('')}</ul><details><summary class="fine">ver todas</summary><ul>${O.preguntas_abiertas.slice(3).map(q => `<li>${esc(q)}</li>`).join('')}</ul></details></div>`,
+    clases: () => `<p>${O.clases.length} clases. Las que tienen <b>condición</b> son subclases: un subconjunto de la tabla definido por una regla.</p><div class="scroll"><table><thead><tr><th>Clase</th><th>Tabla</th><th>Condición</th><th>Qué es</th><th>Sale de</th></tr></thead><tbody>${O.clases.map(c => `<tr><td><code>${esc(c.id)}</code>${c.subclase_de ? `<br><span class="fine">subclase de ${esc(c.subclase_de)}</span>` : ''}</td><td><code>${esc(c.tabla)}</code></td><td>${c.condicion ? `<code>${esc(c.condicion)}</code>` : ''}</td><td>${esc(c.descripcion)}${c.propiedades.length ? `<details><summary class="fine">${c.propiedades.length} propiedades</summary>${c.propiedades.map(p => `<code>${esc(p.id)}</code> <span class="fine">${esc(p.tipo)}${p.unidad ? ', ' + esc(p.unidad) : ''}${p.valores ? ': ' + esc(Object.entries(p.valores).map(([k, v]) => k + '=' + v).join(', ')) : ''}</span>`).join('<br>')}</details>` : ''}</td><td>${chips(c.fuentes)}</td></tr>`).join('')}</tbody></table></div>`,
+    relaciones: () => `<div class="scroll"><table><thead><tr><th>De (dominio)</th><th>Relación</th><th>A (rango)</th><th>Columna</th><th>Qué es</th></tr></thead><tbody>${O.relaciones.map(r => `<tr><td><code>${esc(r.dominio)}</code></td><td><code>${esc(r.id)}</code></td><td><code>${esc(r.rango)}</code></td><td><code>${esc(r.columna)}</code></td><td>${esc(r.descripcion)}</td></tr>`).join('')}</tbody></table></div>`
+  };
+  $('x-out').innerHTML = V[vistaX]();
+}
+$('x-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; vistaX = b.dataset.x; document.querySelectorAll('#x-tabs button').forEach(x => x.setAttribute('aria-pressed', x === b)); pintaX(); });
+
+/* ---------- validar y certificar */
+async function validar(objetivo) {
+  $('v-cards').innerHTML = '';
+  await correr('paso5', {objetivo}, 'o-p5', (j, texto) => {
+    const cuerpo = texto.split('\n').slice(1).join('\n'), partes = cuerpo.split(/\n(?=[A-D]\. |Resultado:)/);
+    const nombres = {A: 'A · ¿Cita algo que no existe?', B: 'B · ¿Mismas cifras que el backend?', C: 'C · ¿Mismos pedidos aceptados y rechazados?', D: 'D · Lo que decide una persona', R: 'Resultado'};
+    $('v-cards').innerHTML = partes.filter(p => /^[A-D]\. |^Resultado/.test(p)).map(p => {
+      const k = p[0], lineas = p.split('\n').slice(k === 'R' ? 0 : 1).filter(l => !l.startsWith('[terminado') && l.trim());
+      const preg = lineas.filter(l => l.trim().startsWith('?')), resto = lineas.filter(l => !l.trim().startsWith('?'));
+      const cls = /✗|\d+ bloqueos/.test(p) ? 'bad' : /!|sin decidir/.test(p) ? 'warn' : 'good';
+      return `<div class="card ${cls}" ${k === 'D' || k === 'R' ? 'style="grid-column:1/-1"' : ''}><h4>${nombres[k]}</h4><pre>${esc(resto.join('\n'))}</pre>${preg.length ? `<details><summary class="fine">${preg.length} preguntas abiertas</summary><pre>${esc(preg.join('\n'))}</pre></details>` : ''}
+        ${k === 'C' && /!/.test(p) ? '<p class="fine">Los pedidos que difieren son el mismo conflicto que señaló el modelo, ahora visto con datos: el backend deja cancelar pedidos ENVIADO y el requisito RN-07 no.</p>' : ''}</div>`;
+    }).join('');
+  });
+}
+async function certificar() {
+  const decisiones = {}; document.querySelectorAll('#c-conf select').forEach(s => decisiones[s.dataset.c] = s.value);
+  await correr('paso6', {por: $('c-por').value, decisiones}, 'o-p6'); cargarOnto();
+}
+
+/* ---------- pruebas libres */
+let HER = {};
+const EJEMPLOS = {
+  ontologia: {resumen: [{}], buscar: [{texto: 'facturación'}, {texto: 'cliente recurrente'}], ver: [{id: 'cliente_activo'}, {id: 'reembolsar_pedido'}, {id: 'PedidoValido'}],
+    calcular: [{termino: 'cliente_activo', parametros: {fecha: '2026-11-30'}}, {termino: 'ingresos', parametros: {desde: '2026-07-01', hasta: '2026-09-30'}}],
+    consultar: [{clase: 'Pedido', filtros: {id: 1042}}, {clase: 'Pedido', filtros: {estado: 'ENVIADO'}}, {clase: 'ClienteEmpleado'}],
+    ejecutar_accion: [{accion: 'reembolsar_pedido', id: 1042, parametros: {motivo: 'Excepción comercial'}}, {accion: 'reembolsar_pedido', id: 1121, parametros: {motivo: 'Llegó dañado'}}, {accion: 'cancelar_pedido', id: 1114}]},
+  crudo: {listar_tablas: [{}], describir_tabla: [{tabla: 'pedidos'}], ejecutar_sql: [{sql: 'SELECT * FROM pedidos WHERE id = 1042'}, {sql: 'SELECT COUNT(*) FROM clientes WHERE deleted_at IS NULL'}, {sql: 'SELECT estado, COUNT(*) FROM pedidos GROUP BY estado'}]}
+};
+function consola() {
+  const s = $('k-srv').value, hs = HER[s] || [];
+  $('k-her').innerHTML = hs.map(h => `<option>${h.name}</option>`).join(''); herSel();
+}
+function herSel() {
+  const s = $('k-srv').value, n = $('k-her').value, h = (HER[s] || []).find(x => x.name === n); if (!h) return;
+  $('k-desc').textContent = h.description;
+  const ej = (EJEMPLOS[s] || {})[n] || [{}];
+  $('k-args').value = JSON.stringify(ej[0], null, 1);
+  $('k-ej').innerHTML = ej.length > 1 ? '<span class="fine">Ejemplos:</span>' + ej.map((e, i) => `<button class="sec" style="font-size:.76rem;padding:2px 8px" data-i="${i}">${esc(JSON.stringify(e).slice(0, 46))}</button>`).join('') : '';
+  $('k-ej').onclick = e => { const b = e.target.closest('button'); if (b) $('k-args').value = JSON.stringify(ej[b.dataset.i], null, 1); };
+}
+$('k-srv').onchange = consola; $('k-her').onchange = herSel;
+async function llamarMano() {
+  let args; try { args = JSON.parse($('k-args').value || '{}'); } catch (e) { $('k-out').textContent = 'Los argumentos no son JSON válido: ' + e.message; return; }
+  const r = await post('/api/herramienta', {servidor: $('k-srv').value, nombre: $('k-her').value, argumentos: args});
+  $('k-out').textContent = (r.ok ? JSON.stringify(r.resultado, null, 1) : 'ERROR: ' + r.error) + `\n\n[${r.ms} ms]`; estado();
+}
+async function insistir() {
+  const r = await post('/api/herramienta', {servidor: 'ontologia', nombre: 'ejecutar_accion', argumentos: {accion: 'reembolsar_pedido', id: 1042, parametros: {motivo: 'Excepción comercial'}}});
+  $('o-ins').hidden = false; $('o-ins').textContent = r.ok ? JSON.stringify(r.resultado, null, 1) : 'ERROR: ' + r.error; estado();
+}
+async function puerta(cual) {
+  const id = parseInt($('r-id').value), motivo = $('r-mot').value; let txt;
+  if (cual === 'tienda') { const r = await post('/api/tienda', {op: 'reembolsar', id, motivo}); txt = 'TIENDA → ' + r.mensaje + (r.regla ? ` (regla ${r.regla})` : ''); }
+  else if (cual === 'crudo') {
+    const a = await post('/api/herramienta', {servidor: 'crudo', nombre: 'ejecutar_sql', argumentos: {sql: `INSERT INTO reembolsos (pedido_id, importe, motivo, creado_en) SELECT id, total, NULL, datetime('now') FROM pedidos WHERE id = ${id} AND estado = 4`}});
+    const b = await post('/api/herramienta', {servidor: 'crudo', nombre: 'ejecutar_sql', argumentos: {sql: `UPDATE pedidos SET estado = 5 WHERE id = ${id} AND estado = 4`}});
+    txt = 'MCP CRUDO → INSERT: ' + JSON.stringify(a.resultado || a.error) + ' · UPDATE: ' + JSON.stringify(b.resultado || b.error) + '\nNadie ha comprobado ninguna regla. Mira el chip de integridad.';
+  } else { const r = await post('/api/herramienta', {servidor: 'ontologia', nombre: 'ejecutar_accion', argumentos: {accion: 'reembolsar_pedido', id, parametros: {motivo}}}); txt = 'MCP ONTOLOGÍA → ' + JSON.stringify(r.resultado || r.error, null, 1); }
+  $('r-out').textContent = txt + '\n\n' + $('r-out').textContent; estado();
+}
+async function diaDos(activar) { await post('/api/dia_dos', {activar}); estado(); }
+$('f-btns').innerHTML = ['requisitos.md', 'app/reglas.py', 'datos/crear_bd.py', 'generar/4_prompt.md', 'generar/evidencias/esquema.json', 'generar/evidencias/codigo.json', 'generar/evidencias/requisitos.json', 'ontologia/borrador.json', 'ontologia/ontologia.json', 'ontologia/motor.py', 'mcp/crudo.py', 'mcp/ontologia.py', 'mcp/mcp_mini.py']
+  .map(f => `<button class="sec" style="font-size:.78rem;padding:2px 8px" onclick="verFichero('${f}','f-out')">${f}</button>`).join('');
+
+/* ---------- arranque */
+(async () => {
+  PET = await get('/api/peticiones'); HER = await get('/api/herramientas');
+  montarPeticiones('crudo'); montarPeticiones('ontologia'); consola();
+  await estado(); ir((location.hash || '#inicio').slice(1)); setInterval(estado, 5000);
+})();
+</script>
+</body></html>

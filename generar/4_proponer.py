@@ -9,6 +9,7 @@ un borrador algo distinto: por eso después vienen la validación y la persona.
 """
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -37,7 +38,7 @@ def extraer_json(texto):
 if __name__ == "__main__":
     prompt = montar_prompt()
     print("Enviando %d caracteres de instrucciones y evidencias al modelo…" % len(prompt))
-    orden = ["claude", "-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence",
+    orden = [shutil.which("claude") or "claude", "-p", "--tools", "", "--strict-mcp-config", "--no-session-persistence",
              "--output-format", "json"] + sys.argv[1:]
     with tempfile.TemporaryDirectory() as vacio:  # carpeta vacía: el modelo no ve el proyecto
         proceso = subprocess.run(orden, input=prompt, capture_output=True, text=True, cwd=vacio)

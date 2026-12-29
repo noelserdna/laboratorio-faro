@@ -16,6 +16,22 @@ datos, del código y de `requisitos.md`.
 Todo son datos inventados. Solo hace falta Python 3.9 o superior, sin instalar
 nada, y Claude Code (`claude`) para el paso 4 y para preguntar al agente.
 
+## El panel: la forma más fácil de empezar
+
+```bash
+python3 panel/servidor.py      # abre http://localhost:8770
+```
+
+En Windows, doble clic en `iniciar.bat`. Es una web local que lanza cada paso
+con un botón, enseña la salida en directo, explica qué está pasando y deja
+hacer pruebas libres. «Reproducir guion» repite las llamadas de las
+conversaciones grabadas contra tu base de datos, sin agente y sin coste;
+«Lanzar agente real» usa Claude Code.
+
+Lo que sigue es lo mismo desde la terminal. En Windows, escribe `python` en
+lugar de `python3` y ejecuta antes `set PYTHONUTF8=1` (en PowerShell,
+`$env:PYTHONUTF8=1`) para que las tildes se lean bien.
+
 ## Arrancar
 
 ```bash
@@ -70,6 +86,7 @@ los datos» de la tienda. Para volver al principio: `python3 datos/crear_bd.py`.
 | `ontologia/` | Borrador, ontología certificada, motor que la ejecuta y registro de auditoría |
 | `mcp/` | Los dos servidores MCP y `mcp_mini.py`, el protocolo en 70 líneas |
 | `agente/` | Lanzador del agente y conversaciones grabadas |
+| `panel/` | La web local para lanzar cada paso y hacer pruebas |
 | `docs/` | La página que explica el laboratorio, publicada con GitHub Pages |
 
 ## Una contradicción puesta a propósito
