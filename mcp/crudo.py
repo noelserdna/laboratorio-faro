@@ -11,6 +11,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from mcp_mini import herramienta, servir  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "app"))
+import reloj  # noqa: E402
+
 BD = os.environ.get("FARO_BD") or str(Path(__file__).resolve().parent.parent / "datos" / "faro.db")
 
 
@@ -56,7 +59,8 @@ def describir_tabla(tabla):
 )
 def ejecutar_sql(sql):
     con = conectar()
-    cursor = con.execute(sql)
+    # para SQLite, «ahora» también es la fecha del laboratorio (ver app/reloj.py)
+    cursor = con.execute(sql.replace("'now'", "'%s'" % reloj.ahora()))
     if cursor.description:
         filas = [dict(f) for f in cursor.fetchmany(200)]
         return {"filas": filas, "total_devueltas": len(filas)}

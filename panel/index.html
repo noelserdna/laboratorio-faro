@@ -89,7 +89,7 @@ ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px;max-wi
   <span id="e-bd" class="chip">Base de datos…</span>
   <button class="sec" id="b-reiniciar" title="Vuelve a crear la base de datos con los datos originales">Reiniciar base de datos</button>
   <span id="e-int" class="chip"></span><span id="e-ev" class="chip"></span><span id="e-onto" class="chip"></span>
-  <span id="e-hoy" class="chip" title="Los plazos se calculan con la fecha de tu ordenador."></span>
+  <span id="e-hoy" class="chip" title="El laboratorio vive siempre en esta fecha, para que los plazos coincidan con la página."></span>
   <span id="e-gasto" class="chip" title="Coste de los agentes reales lanzados desde que abriste el panel"></span>
 </div></div>
 
@@ -272,7 +272,7 @@ ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:5px;max-wi
   </div>
   <div class="card"><h4>El mismo reembolso por tres puertas</h4>
     <div class="row"><label>Pedido <input id="r-id" value="1121" size="6"></label><label>Motivo <input id="r-mot" value="Llegó dañado" size="18"></label></div>
-    <p class="fine">El 1121 se entrega siempre 5 días antes de crear la base de datos: está en plazo. El 1042 se entregó el 20/10/2026: está fuera. Reinicia la base de datos entre pruebas.</p>
+    <p class="fine">El 1121 se entregó hace 5 días: está en plazo. El 1042, hace 56: está fuera. Reinicia la base de datos entre pruebas.</p>
     <div class="row"><button class="sec" onclick="puerta('tienda')">Por la tienda</button><button class="sec" onclick="puerta('crudo')">Por el MCP crudo (SQL directo)</button><button class="sec" onclick="puerta('ontologia')">Por el MCP de ontología</button></div>
     <pre class="sal" id="r-out"></pre>
   </div>

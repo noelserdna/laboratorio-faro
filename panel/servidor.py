@@ -41,6 +41,7 @@ import crear_bd  # noqa: E402
 import crudo  # noqa: E402
 import ontologia  # noqa: E402
 import reglas  # noqa: E402
+import reloj  # noqa: E402
 from guiones import PETICIONES, ejecutar_guion  # noqa: E402
 
 BD = RAIZ / "datos" / "faro.db"
@@ -103,8 +104,7 @@ def _filas(con):
     datos = set()
     for tabla in ("clientes", "libros", "pedidos", "lineas_pedido", "reembolsos"):
         for f in con.execute("SELECT * FROM %s" % tabla):
-            # las fechas del 1121 dependen del día en que se crea la base de datos: no cuentan como cambio
-            datos.add((tabla, *(f[:3] if tabla == "pedidos" and f[0] == 1121 else f)))
+            datos.add((tabla, *f))
     return datos
 
 
@@ -155,7 +155,7 @@ def integridad(con):
 def estado():
     releer_reglas()
     ventana = re.search(r"'-(\d+) days'", reglas.SQL_CLIENTES_ACTIVOS)
-    e = {"hoy": date.today().isoformat(), "claude": bool(shutil.which("claude")), "gasto": round(sesion["usd"], 2),
+    e = {"hoy": reloj.hoy().isoformat(), "claude": bool(shutil.which("claude")), "gasto": round(sesion["usd"], 2),
          "tienda_url": "http://localhost:%d" % PUERTO_TIENDA, "marcador": marcador,
          "reglas": {"dias_activo": int(ventana.group(1)) if ventana else None, "dias_reembolso": reglas.DIAS_REEMBOLSO},
          "evidencias": {n: (EVIDENCIAS / (n + ".json")).exists() for n in ("esquema", "codigo", "requisitos")},
@@ -310,7 +310,7 @@ def pedido(ident):
         if not fila:
             return None
         cliente = con.execute("SELECT nombre FROM clientes WHERE id = ?", (fila["cliente_id"],)).fetchone()[0]
-        dias = (date.today() - date.fromisoformat(fila["entregado_en"][:10])).days if fila["entregado_en"] else None
+        dias = (reloj.hoy() - date.fromisoformat(fila["entregado_en"][:10])).days if fila["entregado_en"] else None
         return {"crudo": dict(fila),
                 "tienda": {"Pedido": "#%s" % fila["id"], "Cliente": cliente, "Estado": reglas.Estado(fila["estado"]).name,
                            "Canal": fila["canal"], "Total": euros(fila["total"]), "Pagado": fecha(fila["pagado_en"]),

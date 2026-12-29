@@ -8,10 +8,12 @@ decidir. Escribe ontologia/ontologia.json, que es lo que sirve el MCP.
 import argparse
 import json
 import sys
-from datetime import date
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "app"))
+import reloj  # noqa: E402
+
 ONTO = RAIZ / "ontologia"
 
 if __name__ == "__main__":
@@ -38,7 +40,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     for pieza in datos.get("terminos", []) + datos.get("acciones", []):
-        pieza.update({"certificado": True, "certificado_por": opciones.por, "certificado_el": date.today().isoformat()})
+        pieza.update({"certificado": True, "certificado_por": opciones.por, "certificado_el": reloj.hoy().isoformat()})
     datos["version"] = datos.get("version", 0) + 1
     (ONTO / "ontologia.json").write_text(json.dumps(datos, ensure_ascii=False, indent=1))
     print("Certificada por %s: %d términos y %d acciones." % (

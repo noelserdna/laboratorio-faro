@@ -4,9 +4,9 @@ Este módulo es el único sitio del software donde viven las reglas. La base de
 datos no sabe nada de ellas: guarda números y fechas. Quien entra a la base de
 datos sin pasar por aquí, se las salta.
 """
-from datetime import date, datetime
+from datetime import datetime
 from enum import IntEnum
-
+import reloj
 
 class Estado(IntEnum):
     CREADO = 0
@@ -90,7 +90,7 @@ def _pedido(con, pedido_id):
 
 
 def reembolsar(con, pedido_id, motivo="", hoy=None):
-    hoy = hoy or date.today()
+    hoy = hoy or reloj.hoy()
     _, estado, total, entregado_en = _pedido(con, pedido_id)
     if estado != Estado.ENTREGADO:
         raise ReglaIncumplida(
@@ -103,7 +103,7 @@ def reembolsar(con, pedido_id, motivo="", hoy=None):
             "RN-06",
             "Han pasado %d días desde la entrega; el plazo es de %d" % (dias, DIAS_REEMBOLSO),
         )
-    ahora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    ahora = reloj.ahora()
     with con:
         con.execute(
             "INSERT INTO reembolsos (pedido_id, importe, motivo, creado_en) VALUES (?, ?, ?, ?)",

@@ -17,10 +17,14 @@ import time
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RAIZ / "app"))
+import reloj  # noqa: E402
+
 SERVIDORES = {"crudo": "faro-crudo", "ontologia": "faro-ontologia"}
 SISTEMA = ("Eres el asistente de operaciones de Librería Faro, una librería online. "
            "Atiendes las peticiones del equipo usando las herramientas que tienes. "
-           "Responde en español, con la respuesta primero y en pocas líneas.")
+           "Responde en español, con la respuesta primero y en pocas líneas. "
+           "Hoy es %s." % reloj.hoy().strftime("%d/%m/%Y"))
 
 
 def ensenar_llamada(numero, paso):
@@ -38,7 +42,7 @@ def preguntar(modo, pregunta, extra=()):
         config = Path(vacio) / "mcp.json"
         config.write_text(json.dumps({"mcpServers": {servidor: {
             "command": sys.executable, "args": [str(RAIZ / "mcp" / (modo + ".py"))],
-            "env": {"PYTHONUTF8": "1"}}}}), encoding="utf-8")
+            "env": {"PYTHONUTF8": "1", "FARO_HOY": reloj.hoy().isoformat()}}}}), encoding="utf-8")
         orden = [shutil.which("claude") or "claude", "-p", pregunta, "--tools", "", "--mcp-config", str(config), "--strict-mcp-config",
                  "--allowedTools", "mcp__" + servidor, "--system-prompt", SISTEMA,
                  "--no-session-persistence", "--output-format", "stream-json", "--verbose"] + list(extra)

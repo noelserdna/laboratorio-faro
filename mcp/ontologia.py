@@ -10,7 +10,6 @@ import os
 import sqlite3
 import sys
 import unicodedata
-from datetime import datetime
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -18,6 +17,7 @@ sys.path.insert(0, str(RAIZ / "mcp"))
 sys.path.insert(0, str(RAIZ / "ontologia"))
 from mcp_mini import herramienta, servir  # noqa: E402
 from motor import Ontologia, Rechazo  # noqa: E402
+import reloj  # noqa: E402  (motor.py añade app/ a la ruta)
 
 BD = os.environ.get("FARO_BD") or str(RAIZ / "datos" / "faro.db")
 FICHERO = os.environ.get("FARO_ONTOLOGIA") or str(RAIZ / "ontologia" / "ontologia.json")
@@ -39,7 +39,7 @@ def certificada(pieza):
 
 
 def apuntar(registro):
-    registro["cuando"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    registro["cuando"] = reloj.ahora()
     with AUDITORIA.open("a") as fichero:
         fichero.write(json.dumps(registro, ensure_ascii=False) + "\n")
 

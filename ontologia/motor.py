@@ -6,8 +6,11 @@ una acción, comprueba una por una sus precondiciones. Lo usan el validador
 (generar/5_validar.py) y el servidor MCP (mcp/ontologia.py).
 """
 import json
-from datetime import date, datetime
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "app"))
+import reloj  # noqa: E402
 
 
 class Rechazo(Exception):
@@ -113,8 +116,8 @@ class Ontologia:
         contexto.update(parametros or {})
         contexto.update({
             "id": objeto_id,
-            "hoy": (hoy or date.today()).isoformat(),
-            "ahora": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "hoy": (hoy or reloj.hoy()).isoformat(),
+            "ahora": reloj.ahora(),
         })
         return contexto
 

@@ -75,6 +75,14 @@ guarda en `agente/ejecuciones/`, donde también están las grabadas el
 Después de pedir el reembolso con el MCP crudo, mira el panel «Integridad de
 los datos» de la tienda. Para volver al principio: `python3 datos/crear_bd.py`.
 
+## La fecha del laboratorio
+
+El laboratorio vive siempre el **15 de diciembre de 2026**, el día en que se
+grabaron las conversaciones, para que los plazos coincidan con la página: el
+pedido 1042 lleva 56 días entregado, y el 1121, cinco. Está en `app/reloj.py`.
+Para usar otra, define `FARO_HOY=AAAA-MM-DD` (o `FARO_HOY=real` para la de tu
+ordenador) y vuelve a crear la base de datos.
+
 ## Qué hay en cada carpeta
 
 | Carpeta | Contenido |

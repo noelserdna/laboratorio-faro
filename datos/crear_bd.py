@@ -1,13 +1,17 @@
 """Crea datos/faro.db desde cero. Ejecútalo para reiniciar el laboratorio.
 
-Los datos son inventados y siempre salen iguales (semilla fija), salvo el
-pedido 1121, que se entrega «hace 5 días» para que haya uno reembolsable el
-día que se imparte la clase.
+Los datos son inventados y siempre salen iguales (semilla fija). El
+pedido 1121 se entrega 5 días antes de la fecha del laboratorio (ver
+app/reloj.py), para que haya uno reembolsable.
 """
 import random
 import sqlite3
-from datetime import datetime, timedelta
+import sys
+from datetime import datetime, time, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "app"))
+import reloj  # noqa: E402
 
 RUTA = Path(__file__).resolve().parent / "faro.db"
 
@@ -182,7 +186,7 @@ def crear():
                  texto(entregado + timedelta(days=azar.randint(2, 25)))),
             )
 
-    hoy = datetime.now().replace(hour=12, minute=0, second=0, microsecond=0)
+    hoy = datetime.combine(reloj.hoy(), time(12))
     con.execute(
         "INSERT INTO pedidos VALUES (1121, 9, ?, 'app', 2490, ?, ?, ?, ?, NULL)",
         (ENTREGADO, (hoy - timedelta(days=10)).strftime(F), (hoy - timedelta(days=9)).strftime(F),
